@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ساحات الممالك الهللينستية | الألعاب التفاعلية (323 - 63 ق.م)</title>
+
+    <!-- خطوط عربية تراثية وحديثة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبة Tone.js للمؤثرات الصوتية السينمائية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- مكتبة QRCode.js لتوليد أكواد QR حقيقية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- مكتبة pdf-lib لدمج أكواد الـ QR والروابط تلقائياً داخل ملف الـ PDF الخاص بالوحدة -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#0b090e',
+                            900: '#141018',
+                            800: '#1f1824',
+                            700: '#2d2334',
+                        },
+                        crimson: {
+                            600: '#9e263f',
+                            700: '#7b1a2f',
+                            800: '#5a1122',
+                            900: '#3c0a16',
+                        },
+                        gold: {
+                            200: '#faecc2',
+                            300: '#f0d386',
+                            400: '#e2b857',
+                            500: '#c89634',
+                            600: '#9c701e',
+                        },
+                        aegean: {
+                            400: '#3fa9c4',
+                            500: '#227c96',
+                            700: '#13495a',
+                            900: '#0a2933',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== التصميم السينمائي الهللينستي ==================== */
+        :root {
+            --gold-glow: 0 0 22px rgba(226, 184, 87, 0.32);
+            --crimson-glow: 0 10px 30px rgba(123, 26, 47, 0.45);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0e0a12;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(200, 150, 52, 0.14), transparent 42%),
+                radial-gradient(circle at 85% 22%, rgba(123, 26, 47, 0.24), transparent 46%),
+                radial-gradient(circle at 50% 90%, rgba(19, 73, 90, 0.22), transparent 48%);
+            color: #f5efe3;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* خلفية الجسيمات الذهبية العائمة */
+        #ambient-embers {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* زخرفة الإطار الإغريقي (Meander) */
+        .meander-strip {
+            height: 5px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e2b857 0px, #e2b857 12px,
+                transparent 12px, transparent 16px,
+                #9e263f 16px, #9e263f 24px,
+                transparent 24px, transparent 28px
+            );
+        }
+
+        /* بطاقات الرخام الداكن الزجاجي */
+        .marble-panel {
+            background: linear-gradient(155deg, rgba(35, 27, 42, 0.92) 0%, rgba(20, 15, 26, 0.96) 100%);
+            border: 1px solid rgba(226, 184, 87, 0.28);
+            box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+        }
+
+        .arena-card {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .arena-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(240, 211, 134, 0.72);
+            box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.8), 0 0 26px rgba(226, 184, 87, 0.16);
+        }
+
+        /* أزرار الألعاب المجسمة */
+        .btn-gold-3d {
+            background: linear-gradient(180deg, #f3d689 0%, #c89634 100%);
+            color: #1f1108;
+            border: 1px solid #fae8b8;
+            box-shadow: 0 5px 0 #7b5614, 0 10px 20px rgba(0, 0, 0, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+        .btn-gold-3d:hover { filter: brightness(1.06); }
+        .btn-gold-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7b5614, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-crimson-3d {
+            background: linear-gradient(180deg, #a82943 0%, #681326 100%);
+            color: #fdf6e7;
+            border: 1px solid rgba(240, 211, 134, 0.45);
+            box-shadow: 0 5px 0 #3a0814, 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+        .btn-crimson-3d:hover { filter: brightness(1.1); }
+        .btn-crimson-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #3a0814, 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .btn-aegean-3d {
+            background: linear-gradient(180deg, #2b92b0 0%, #144d5f 100%);
+            color: #f4fbfe;
+            border: 1px solid rgba(125, 211, 252, 0.4);
+            box-shadow: 0 5px 0 #0a2a35, 0 10px 20px rgba(0, 0, 0, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+        .btn-aegean-3d:hover { filter: brightness(1.08); }
+        .btn-aegean-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0a2a35, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* حاوية الساحات التفاعلية */
+        .arena-canvas-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 2px solid rgba(226, 184, 87, 0.5);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65), 0 14px 30px rgba(0, 0, 0, 0.55);
+            background: #120d17;
+            touch-action: manipulation;
+        }
+
+        .arena-canvas-wrap canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* الحركات البصرية */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-7px, 2px); }
+            40% { transform: translate(7px, -2px); }
+            60% { transform: translate(-5px, 1px); }
+            80% { transform: translate(5px, -1px); }
+        }
+        .animate-shake { animation: screenShake 0.38s ease-in-out; }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+            100% { opacity: 0; transform: translate(-50%, -56px) scale(1.18); }
+        }
+        .xp-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 90;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+            animation: floatUp 0.95s ease-out forwards;
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(226, 184, 87, 0.55); }
+            50% { box-shadow: 0 0 0 10px rgba(226, 184, 87, 0); }
+        }
+        .pulse-gold { animation: pulseGold 2s infinite; }
+
+        @keyframes riseBuild {
+            0% { opacity: 0; transform: translateY(22px) scaleY(0.75); }
+            100% { opacity: 1; transform: translateY(0) scaleY(1); }
+        }
+        .rise-build {
+            transform-origin: bottom center;
+            animation: riseBuild 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* تنسيقات طباعة بطاقات QR */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            #ambient-embers, .no-print { display: none !important; }
+            .print-only-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 20px !important;
+            }
+            .qr-print-card {
+                background: #ffffff !important;
+                color: #111111 !important;
+                border: 2px solid #5a1122 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col font-sans selection:bg-gold-400 selection:text-obsidian-950">
+
+    <!-- كانفس الجسيمات الذهبية الخلفية -->
+    <canvas id="ambient-embers" class="no-print"></canvas>
+
+    <!-- الشريط العلوي -->
+    <header class="no-print content-layer sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-gold-500/30 shadow-2xl">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- الشعار -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-crimson-700 text-obsidian-950 flex items-center justify-center shadow-lg border border-gold-200/70 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-landmark text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-base sm:text-xl font-bold text-gold-300 leading-tight">ساحات الممالك الهللينستية</h1>
+                    <p class="text-[10px] sm:text-xs text-stone-400">جامعة عين شمس • كلية التربية • شعبة التاريخ (جروب 57)</p>
+                </div>
+            </button>
+
+            <!-- شريط النقاط والأدوات -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <div class="bg-obsidian-800 border border-gold-500/40 rounded-xl px-2.5 sm:px-3.5 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm shadow-inner">
+                    <i class="fa-solid fa-coins text-gold-400"></i>
+                    <span id="header-xp" class="font-black text-gold-200">0</span>
+                    <span class="hidden sm:inline text-stone-400 text-xs">XP</span>
+                </div>
+
+                <button onclick="navigateTo('qr')" class="btn-gold-3d font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl flex items-center gap-1.5">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>أكواد QR</span>
+                </button>
+
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="الصوت والمؤثرات"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/30 flex items-center justify-center text-gold-300 transition">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+        <div class="meander-strip"></div>
+    </header>
+
+    <!-- شريط تنبيه عند الدخول عبر مسح QR من الكتاب -->
+    <div id="qr-entry-banner" class="no-print content-layer hidden bg-gradient-to-l from-aegean-900 via-aegean-700 to-aegean-900 text-white px-4 py-2 text-center text-xs sm:text-sm border-b border-aegean-400/40 shadow-lg">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <i class="fa-solid fa-qrcode text-gold-300"></i>
+            <span id="qr-entry-text">تم فتح ساحة اللعب مباشرة عبر كود QR من الكتاب المدرسي.</span>
+            <button onclick="navigateTo('home')" class="underline text-gold-300 hover:text-white font-bold mr-2">كل الساحات</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="content-layer flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7">
+
+        <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+        <section id="view-home" class="view-section animate-pop">
+            <!-- البانر الملحمي -->
+            <div class="marble-panel rounded-3xl p-5 sm:p-8 mb-7 relative overflow-hidden">
+                <div class="absolute -left-16 -top-16 w-60 h-60 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-crimson-700/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="inline-flex items-center gap-2 bg-crimson-800/70 border border-gold-400/40 text-gold-300 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            ساحات لعب تفاعلية • 323 - 63 ق.م • متوافقة مع الهاتف والتابلت واللابتوب
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug">
+                            عِش التاريخ في <span class="text-gold-300">ساحات المعارك والعواصم</span> الهللينستية!
+                        </h2>
+                        <p class="text-xs sm:text-base text-stone-300 leading-relaxed max-w-2xl">
+                            قُد جيوش الديادوخوي وفيلة سلوقس الأول في معركة إبسوس، أرسل القوافل الملكية لبناء مدن التترابوليس السورية، صدّ هجمات الحروب المقدونية وشيد أكروبول برجامون ثلاثي الطوابق — مع كود <strong>QR</strong> جاهز لكل درس داخل الكتاب.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="navigateTo('lesson1')" class="btn-gold-3d font-black px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-sm flex items-center gap-2 pulse-gold">
+                                <i class="fa-solid fa-swords"></i> ادخل ساحة الدرس الأول
+                            </button>
+                            <button onclick="navigateTo('qr')" class="btn-crimson-3d font-bold px-5 py-2.5 sm:py-3 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-qrcode"></i> استوديو أكواد QR للكتاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- لوحة القائد والتقدم -->
+                    <div class="lg:col-span-4 bg-obsidian-950/75 border border-gold-500/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-inner">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crown"></i> سجل القائد التاريخي
+                            </span>
+                            <span id="home-progress-text" class="text-[11px] font-black bg-gold-400 text-obsidian-950 px-2.5 py-0.5 rounded-full">0 / 4 ساحات</span>
+                        </div>
+
+                        <div class="w-full bg-obsidian-800 rounded-full h-3 overflow-hidden border border-gold-500/30">
+                            <div id="home-progress-bar" class="bg-gradient-to-l from-gold-300 via-gold-500 to-crimson-600 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 text-center pt-1">
+                            <div class="bg-obsidian-800/80 border border-white/5 rounded-xl p-2.5">
+                                <div id="home-stars" class="text-lg font-black text-gold-300">0 / 12</div>
+                                <div class="text-[11px] text-stone-400">نجوم النصر</div>
+                            </div>
+                            <div class="bg-obsidian-800/80 border border-white/5 rounded-xl p-2.5">
+                                <div id="home-rank" class="text-xs sm:text-sm font-black text-white mt-0.5">مجند تاريخي</div>
+                                <div class="text-[11px] text-stone-400">الرتبة الحالية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقات الساحات الأربعة -->
+            <div class="grid md:grid-cols-2 gap-5">
+                <!-- الدرس الأول -->
+                <div class="marble-panel arena-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-crimson-600 via-gold-400 to-crimson-600"></div>
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-900 border border-gold-400/50 text-gold-300 flex items-center justify-center text-xl shadow-lg">
+                                    <i class="fa-solid fa-chess-knight"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold text-gold-300 bg-crimson-900/90 border border-gold-500/30 px-2.5 py-0.5 rounded-full">الدرس الأول • 323 - 281 ق.م</span>
+                                    <h3 class="font-serif text-xl font-bold text-white mt-1">طاولة الحرب ومعركة فيلة إبسوس</h3>
+                                </div>
+                            </div>
+                            <div id="badge-lesson1" class="text-gold-400 text-sm tracking-widest">☆☆☆</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+                            حرّك أختام قادة الديادوخوي لفتح المرزبانيات على الخريطة الحية، ثم قُد <strong>فيلة سلوقس الأول الحربية</strong> في ساحة معركة متحركة لاختراق بوابات خط الزمن (بابل ← كوروبيديون)!
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-[11px] font-bold">
+                            <span class="bg-crimson-900/70 text-gold-200 border border-crimson-600/50 px-2.5 py-1 rounded-lg">🗺️ طاولة فتح المرزبانيات</span>
+                            <span class="bg-crimson-900/70 text-gold-200 border border-crimson-600/50 px-2.5 py-1 rounded-lg">🐘 ساحة فيلة خط الزمن</span>
+                            <span class="bg-crimson-900/70 text-gold-200 border border-crimson-600/50 px-2.5 py-1 rounded-lg">⚔️ قرارات الديادوخوي</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-3 border-t border-white/10">
+                        <button onclick="navigateTo('lesson1')" class="flex-1 btn-crimson-3d font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> ادخل الساحة
+                        </button>
+                        <button onclick="openQuickQR('lesson1')" class="px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-300 font-bold text-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-qrcode"></i> QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الدرس الثاني -->
+                <div class="marble-panel arena-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-aegean-400 via-gold-400 to-aegean-700"></div>
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-aegean-500 to-aegean-900 border border-aegean-400/50 text-gold-200 flex items-center justify-center text-xl shadow-lg">
+                                    <i class="fa-solid fa-route"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold text-sky-200 bg-aegean-900 border border-aegean-400/40 px-2.5 py-0.5 rounded-full">الدرس الثاني • 312 - 63 ق.م</span>
+                                    <h3 class="font-serif text-xl font-bold text-white mt-1">قافلة التترابوليس وحصن أفاميا</h3>
+                                </div>
+                            </div>
+                            <div id="badge-lesson2" class="text-gold-400 text-sm tracking-widest">☆☆☆</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+                            وجّه <strong>المركبة الملكية السلوقية</strong> عبر الأنهار والبحر لتشييد مدن التترابوليس وسلوقية على دجلة بأعمدتها الرخامية، ثم دافع عن <strong>حصن أفاميا</strong> في ساحة حصار حية ضد الأزمات ومعاهدة أفاميا!
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-[11px] font-bold">
+                            <span class="bg-aegean-900/80 text-sky-200 border border-aegean-500/50 px-2.5 py-1 rounded-lg">🏛️ خريطة القافلة الحية</span>
+                            <span class="bg-aegean-900/80 text-sky-200 border border-aegean-500/50 px-2.5 py-1 rounded-lg">🛡️ معركة حصن أفاميا</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-3 border-t border-white/10">
+                        <button onclick="navigateTo('lesson2')" class="flex-1 btn-aegean-3d font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> ادخل الساحة
+                        </button>
+                        <button onclick="openQuickQR('lesson2')" class="px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-300 font-bold text-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-qrcode"></i> QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الدرس الثالث -->
+                <div class="marble-panel arena-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-amber-500 via-gold-300 to-amber-700"></div>
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-amber-900 border border-gold-300/50 text-gold-200 flex items-center justify-center text-xl shadow-lg">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold text-amber-200 bg-amber-950 border border-amber-500/40 px-2.5 py-0.5 rounded-full">الدرس الثالث • 294 - 129 ق.م</span>
+                                    <h3 class="font-serif text-xl font-bold text-white mt-1">ميدان النسر الروماني وأكروبول برجامون</h3>
+                                </div>
+                            </div>
+                            <div id="badge-lesson3" class="text-gold-400 text-sm tracking-widest">☆☆☆</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+                            التقط المخطوطات الهابطة في <strong>ساحة النسر الروماني</strong> ووجّهها لمقدونيا أو برجامون بسلسلة ضربات متتالية، ثم شيّد <strong>جبل وأكروبول برجامون</strong> بطوابقه الثلاثة ومعابده ومكتبته أمام عينيك!
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-[11px] font-bold">
+                            <span class="bg-amber-950/90 text-amber-200 border border-amber-600/50 px-2.5 py-1 rounded-lg">🦅 ساحة المخطوطات الحية</span>
+                            <span class="bg-amber-950/90 text-amber-200 border border-amber-600/50 px-2.5 py-1 rounded-lg">⛰️ تشييد أكروبول برجامون</span>
+                            <span class="bg-amber-950/90 text-amber-200 border border-amber-600/50 px-2.5 py-1 rounded-lg">📜 وصية أتالوس</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-3 border-t border-white/10">
+                        <button onclick="navigateTo('lesson3')" class="flex-1 btn-gold-3d font-black py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> ادخل الساحة
+                        </button>
+                        <button onclick="openQuickQR('lesson3')" class="px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-300 font-bold text-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-qrcode"></i> QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- التقويم الشامل والخريطة الصماء -->
+                <div class="marble-panel arena-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-gold-300 via-crimson-500 to-aegean-400"></div>
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 via-crimson-600 to-obsidian-900 border border-gold-300 text-white flex items-center justify-center text-xl shadow-lg">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold text-gold-200 bg-obsidian-800 border border-gold-400/50 px-2.5 py-0.5 rounded-full">التقويم الشامل • ص 18 + الشهادة</span>
+                                    <h3 class="font-serif text-xl font-bold text-white mt-1">رادار الخريطة الصماء وكأس المؤرخ</h3>
+                                </div>
+                            </div>
+                            <div id="badge-final" class="text-gold-400 text-sm tracking-widest">☆☆☆</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+                            اكشف أرقام <strong>الخريطة الصماء (1 - 5)</strong> على الرادار التاريخي الحي لتربط الممالك الثلاث بمصر البطلمية، واحصل على <strong>شهادة المؤرخ الهللينستي باسمك (PNG)</strong>!
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-[11px] font-bold">
+                            <span class="bg-obsidian-800 text-gold-300 border border-gold-500/40 px-2.5 py-1 rounded-lg">📡 رادار الخريطة الصماء</span>
+                            <span class="bg-obsidian-800 text-gold-300 border border-gold-500/40 px-2.5 py-1 rounded-lg">🇪🇬 الربط بمصر البطلمية</span>
+                            <span class="bg-obsidian-800 text-gold-300 border border-gold-500/40 px-2.5 py-1 rounded-lg">🏅 شهادة باسم الطالب</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-3 border-t border-white/10">
+                        <button onclick="navigateTo('final')" class="flex-1 btn-gold-3d font-black py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-award"></i> ابدأ التحدي النهائي
+                        </button>
+                        <button onclick="openQuickQR('final')" class="px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-300 font-bold text-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-qrcode"></i> QR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ساحة الدرس الأول ==================== -->
+        <section id="view-lesson1" class="view-section hidden animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <button onclick="navigateTo('home')" class="text-xs font-bold text-gold-300 hover:underline flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للساحات
+                    </button>
+                    <h2 class="font-serif text-xl sm:text-3xl font-bold text-white">الدرس الأول: تفكك إمبراطورية الإسكندر وصراعات الديادوخوي</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="l1-stage-pill" class="bg-crimson-800 border border-gold-400/50 text-gold-200 text-xs font-extrabold px-3.5 py-1.5 rounded-full">الساحة 1 من 3</span>
+                    <button onclick="initLesson1()" class="bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-stone-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mb-5">
+                <div id="l1-step-1" class="h-2 rounded-full bg-gold-400 transition-all"></div>
+                <div id="l1-step-2" class="h-2 rounded-full bg-obsidian-700 transition-all"></div>
+                <div id="l1-step-3" class="h-2 rounded-full bg-obsidian-700 transition-all"></div>
+            </div>
+            <div id="l1-container" class="marble-panel rounded-3xl p-4 sm:p-6"></div>
+        </section>
+
+        <!-- ==================== 3. ساحة الدرس الثاني ==================== -->
+        <section id="view-lesson2" class="view-section hidden animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <button onclick="navigateTo('home')" class="text-xs font-bold text-gold-300 hover:underline flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للساحات
+                    </button>
+                    <h2 class="font-serif text-xl sm:text-3xl font-bold text-white">الدرس الثاني: قافلة التترابوليس وحصن أفاميا السلوقي</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="l2-stage-pill" class="bg-aegean-700 border border-aegean-400/50 text-sky-100 text-xs font-extrabold px-3.5 py-1.5 rounded-full">الساحة 1 من 2</span>
+                    <button onclick="initLesson2()" class="bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-stone-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-5">
+                <div id="l2-step-1" class="h-2 rounded-full bg-aegean-400 transition-all"></div>
+                <div id="l2-step-2" class="h-2 rounded-full bg-obsidian-700 transition-all"></div>
+            </div>
+            <div id="l2-container" class="marble-panel rounded-3xl p-4 sm:p-6"></div>
+        </section>
+
+        <!-- ==================== 4. ساحة الدرس الثالث ==================== -->
+        <section id="view-lesson3" class="view-section hidden animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <button onclick="navigateTo('home')" class="text-xs font-bold text-gold-300 hover:underline flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للساحات
+                    </button>
+                    <h2 class="font-serif text-xl sm:text-3xl font-bold text-white">الدرس الثالث: ميدان النسر الروماني وتشييد أكروبول برجامون</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="l3-stage-pill" class="bg-amber-800 border border-gold-300/50 text-gold-100 text-xs font-extrabold px-3.5 py-1.5 rounded-full">الساحة 1 من 3</span>
+                    <button onclick="initLesson3()" class="bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-stone-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mb-5">
+                <div id="l3-step-1" class="h-2 rounded-full bg-amber-500 transition-all"></div>
+                <div id="l3-step-2" class="h-2 rounded-full bg-obsidian-700 transition-all"></div>
+                <div id="l3-step-3" class="h-2 rounded-full bg-obsidian-700 transition-all"></div>
+            </div>
+            <div id="l3-container" class="marble-panel rounded-3xl p-4 sm:p-6"></div>
+        </section>
+
+        <!-- ==================== 5. ساحة التقويم الشامل ==================== -->
+        <section id="view-final" class="view-section hidden animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <button onclick="navigateTo('home')" class="text-xs font-bold text-gold-300 hover:underline flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للساحات
+                    </button>
+                    <h2 class="font-serif text-xl sm:text-3xl font-bold text-white">التقويم الشامل: رادار الخريطة الصماء وكأس المؤرخ</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="lf-stage-pill" class="bg-gold-500 text-obsidian-950 text-xs font-black px-3.5 py-1.5 rounded-full">الساحة 1 من 2</span>
+                    <button onclick="initFinalGame()" class="bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-stone-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-5">
+                <div id="lf-step-1" class="h-2 rounded-full bg-gold-400 transition-all"></div>
+                <div id="lf-step-2" class="h-2 rounded-full bg-obsidian-700 transition-all"></div>
+            </div>
+            <div id="lf-container" class="marble-panel rounded-3xl p-4 sm:p-6"></div>
+        </section>
+
+        <!-- ==================== 6. استوديو أكواد QR للكتاب ==================== -->
+        <section id="view-qr" class="view-section hidden animate-pop">
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                    <button onclick="navigateTo('home')" class="text-xs font-bold text-gold-300 hover:underline flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للساحات
+                    </button>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">استوديو أكواد الـ QR الجاهزة للكتاب المدرسي</h2>
+                    <p class="text-xs sm:text-sm text-stone-300 mt-1">كل كود QR يفتح ساحة اللعب الخاصة بدرسه مباشرة على موبايل أو تابلت الطالب فور مسحه.</p>
+                </div>
+                <button onclick="window.print()" class="btn-gold-3d font-black px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> طباعة جميع البطاقات
+                </button>
+            </div>
+
+            <!-- إعداد رابط الاستضافة -->
+            <div class="no-print marble-panel rounded-3xl p-5 sm:p-6 mb-6">
+                <div class="flex flex-col md:flex-row md:items-end gap-4">
+                    <div class="flex-1">
+                        <label for="qr-base-url" class="block text-sm font-extrabold text-gold-300 mb-1.5">
+                            <i class="fa-solid fa-link ml-1"></i>
+                            رابط استضافة المنصة على الإنترنت (Base URL):
+                        </label>
+                        <input id="qr-base-url" type="url" dir="ltr"
+                            placeholder="https://hellenistic-unit-group57.netlify.app/index.html"
+                            oninput="renderAllQRCodes()"
+                            class="w-full rounded-xl border border-gold-500/40 focus:border-gold-300 bg-obsidian-950 text-gold-200 px-4 py-2.5 text-sm font-mono text-left focus:outline-none">
+                    </div>
+                    <button onclick="resetBaseUrl()" class="bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition whitespace-nowrap">
+                        استخدام الرابط الحالي
+                    </button>
+                </div>
+                <div class="mt-4 bg-aegean-900/55 border border-aegean-400/35 rounded-2xl p-4 text-xs sm:text-sm text-sky-100 leading-relaxed">
+                    <p class="font-extrabold text-gold-300 mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i>
+                        خطوات تفعيل أكواد الـ QR على موبايل الطلاب في دقيقتين (مجاناً):
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1 text-stone-200">
+                        <li>احفظ هذا الملف باسم <strong class="text-gold-300">index.html</strong>.</li>
+                        <li>اسحبه وأفلته على موقع <strong class="text-gold-300">Netlify Drop (app.netlify.com/drop)</strong> أو <strong class="text-gold-300">GitHub Pages</strong> لتحصل على رابط إنترنت دائم.</li>
+                        <li>الصق الرابط في الخانة أعلاه، ثم استخدم أداة <strong class="text-gold-300">«الدمج التلقائي في الـ PDF»</strong> بالأسفل لوضع جميع الأكواد داخل كتابك بضغطة زر!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- أداة الدمج التلقائي لأكواد الـ QR داخل ملف الـ PDF الخاص بالوحدة -->
+            <div class="no-print marble-panel rounded-3xl p-5 sm:p-6 mb-6 border-2 border-gold-400/50">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-black bg-gold-400 text-obsidian-950 px-3 py-0.5 rounded-full mb-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ميزة تلقائية بضغطة زر
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">دمج أكواد الـ QR داخل ملف الـ PDF تلقائياً</h3>
+                        <p class="text-xs sm:text-sm text-stone-300 mt-0.5">اختر ملف كتاب الوحدة (PDF)، وستقوم المنصة بطبع بطاقات الـ QR على صفحاتها الصحيحة وتحويلها لروابط قابلة للضغط وتحميل النسخة النهائية فوراً.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-4 items-end mb-4">
+                    <!-- اختيار ملف الـ PDF -->
+                    <div class="md:col-span-6">
+                        <label for="pdf-upload-input" class="block text-xs font-extrabold text-gold-300 mb-1.5">
+                            <i class="fa-solid fa-file-pdf ml-1"></i> 1. اختر ملف الوحدة (hellenistic_kingdoms_unit.pdf):
+                        </label>
+                        <input id="pdf-upload-input" type="file" accept="application/pdf"
+                            onchange="onPdfFileSelected(this)"
+                            class="w-full text-xs text-stone-200 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-gold-400 file:text-obsidian-950 hover:file:bg-gold-300 bg-obsidian-950 border border-gold-500/40 rounded-xl p-1.5 cursor-pointer">
+                    </div>
+
+                    <!-- اختيار موضع البطاقة في الصفحة -->
+                    <div class="md:col-span-3">
+                        <label for="pdf-qr-corner" class="block text-xs font-extrabold text-gold-300 mb-1.5">
+                            <i class="fa-solid fa-arrows-up-down-left-right ml-1"></i> 2. مكان الكود بالصفحة:
+                        </label>
+                        <select id="pdf-qr-corner" class="w-full rounded-xl bg-obsidian-950 border border-gold-500/40 text-gold-200 text-xs font-bold px-3 py-2.5 focus:outline-none focus:border-gold-300">
+                            <option value="bottom-left" selected>أسفل اليسار (الأفضل للكتاب)</option>
+                            <option value="bottom-right">أسفل اليمين</option>
+                            <option value="top-left">أعلى اليسار</option>
+                            <option value="top-right">أعلى اليمين</option>
+                        </select>
+                    </div>
+
+                    <!-- اختيار حجم البطاقة -->
+                    <div class="md:col-span-3">
+                        <label for="pdf-qr-size" class="block text-xs font-extrabold text-gold-300 mb-1.5">
+                            <i class="fa-solid fa-maximize ml-1"></i> 3. حجم بطاقة الـ QR:
+                        </label>
+                        <select id="pdf-qr-size" class="w-full rounded-xl bg-obsidian-950 border border-gold-500/40 text-gold-200 text-xs font-bold px-3 py-2.5 focus:outline-none focus:border-gold-300">
+                            <option value="78">صغير (مدمج)</option>
+                            <option value="96" selected>متوسط (مثالي للطباعة)</option>
+                            <option value="116">كبير (واضح جداً)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- أرقام الصفحات المستهدفة لكل كود -->
+                <div class="bg-obsidian-950/70 border border-white/10 rounded-2xl p-3.5 mb-4">
+                    <div class="text-xs font-extrabold text-gold-300 mb-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open"></i> أرقام الصفحات التي سيُضاف عليها كل كود (يمكنك تعديلها أو إلغاء أي كود):
+                    </div>
+                    <div id="pdf-pages-config" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div id="pdf-merge-status" class="text-xs text-stone-300 font-bold">
+                        <i class="fa-solid fa-circle-info text-sky-400 ml-1"></i>
+                        بانتظار اختيار ملف الـ PDF...
+                    </div>
+                    <button id="pdf-merge-btn" onclick="embedQRsIntoPDF()" class="btn-gold-3d font-black px-6 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>دمج أكواد الـ QR داخل الـ PDF وتحميله الآن</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="qr-cards-grid" class="print-only-grid grid sm:grid-cols-2 gap-6"></div>
+        </section>
+    </main>
+
+    <!-- نافذة سريعة لكود QR -->
+    <div id="qr-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="marble-panel rounded-3xl border-2 border-gold-400 max-w-md w-full p-6 shadow-2xl animate-pop relative text-center">
+            <button onclick="closeQRModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-obsidian-800 hover:bg-crimson-700 text-gold-200 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-qr-tag" class="inline-block text-xs font-extrabold bg-crimson-800 text-gold-200 px-3 py-1 rounded-full mb-2">الدرس الأول</span>
+            <h3 id="modal-qr-title" class="font-serif text-xl font-bold text-white mb-4">كود QR التفاعلي</h3>
+            <div id="modal-qr-box" class="bg-white p-4 rounded-2xl border-2 border-gold-400 inline-flex items-center justify-center shadow-lg mb-3"></div>
+            <a id="modal-qr-url" href="#" target="_blank" rel="noopener noreferrer" dir="ltr"
+                class="block text-[11px] font-mono text-sky-300 hover:text-gold-300 underline break-all bg-obsidian-950 p-2.5 rounded-xl border border-sky-500/35 mb-4 transition"></a>
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button id="modal-qr-download" class="btn-gold-3d font-black text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> تحميل PNG للكتاب
+                </button>
+                <button id="modal-qr-copy" class="bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-200 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-copy"></i> نسخ الرابط
+                </button>
+                <button onclick="closeQRModal(); navigateTo('qr');" class="btn-crimson-3d font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i> إعداد الرابط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة إشعار عائمة (Toast) -->
+    <div id="toast-box" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[92%] max-w-md">
+        <div class="bg-obsidian-950/95 text-gold-200 border border-gold-400/60 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2.5 text-center backdrop-blur-md">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400 shrink-0"></i>
+            <span id="toast-msg"></span>
+        </div>
+    </div>
+
+    <footer class="no-print content-layer mt-8 bg-obsidian-950/90 text-stone-400 text-center py-4 px-4 text-xs border-t border-gold-500/25">
+        وحدة الممالك الهللينستية في الشرق الأدنى وحوض بحر إيجة (323 - 63 ق.م) • إعداد طلاب شعبة التاريخ (جروب 57) - كلية التربية - جامعة عين شمس
+    </footer>
+
+    <script>
+    /* =========================================================================
+       1. محرك الجسيمات الخلفية، الصوتيات (Tone.js)، والتأثيرات البصرية
+       ========================================================================= */
+    const appState = {
+        soundEnabled: true,
+        xp: 0,
+        stars: { lesson1: 0, lesson2: 0, lesson3: 0, final: 0 },
+        completed: { lesson1: false, lesson2: false, lesson3: false, final: false },
+        customBaseUrl: ''
+    };
+
+    // قائمة حلقات الـ Animation النشطة لإيقافها بنظافة عند تبديل الساحات
+    const activeLoopIds = [];
+    function registerLoop(id) {
+        activeLoopIds.push(id);
+    }
+    function stopArenaLoops() {
+        while (activeLoopIds.length) {
+            cancelAnimationFrame(activeLoopIds.pop());
+        }
+    }
+
+    // جسيمات ذهبية خلفية خفيفة وعالية الأداء
+    (function initAmbientEmbers() {
+        const canvas = document.getElementById('ambient-embers');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const sparks = Array.from({ length: 34 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: Math.random() * 2 + 0.7,
+            vy: Math.random() * 0.0005 + 0.0002,
+            vx: (Math.random() - 0.5) * 0.0003,
+            alpha: Math.random() * 0.6 + 0.2
+        }));
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function loop() {
+            ctx.clearRect(0, 0, w, h);
+            for (const s of sparks) {
+                s.y -= s.vy;
+                s.x += s.vx;
+                if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+                if (s.x < 0) s.x = 1;
+                if (s.x > 1) s.x = 0;
+                ctx.beginPath();
+                ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(240, 211, 134, ${s.alpha})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(loop);
+        }
+        loop();
+    })();
+
+    // ضبط أبعاد أي كانفس بدقة عالية للهواتف (Retina / DPR)
+    function setupHiDPICanvas(canvas, aspectRatio = 16 / 9, minH = 260, maxH = 420) {
+        const wrap = canvas.parentElement;
+        const rect = wrap.getBoundingClientRect();
+        const cssW = Math.max(280, rect.width);
+        const cssH = Math.min(maxH, Math.max(minH, Math.round(cssW / aspectRatio)));
+        wrap.style.height = cssH + 'px';
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w: cssW, h: cssH };
+    }
+
+    // نصوص XP طائرة على الشاشة
+    function spawnFloatingText(text, color = '#f0d386', clientX = null, clientY = null) {
+        const el = document.createElement('div');
+        el.className = 'xp-float text-base sm:text-xl';
+        el.style.color = color;
+        el.style.left = (clientX || window.innerWidth / 2) + 'px';
+        el.style.top = (clientY || window.innerHeight * 0.42) + 'px';
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+    }
+
+    // مؤثرات صوتية غنية عبر Tone.js
+    let synth = null, drumSynth = null;
+    function playSFX(type) {
+        if (!appState.soundEnabled || typeof Tone === 'undefined') return;
+        try {
+            if (Tone.context.state !== 'running') Tone.start();
+            if (!synth) {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.015, decay: 0.16, sustain: 0.12, release: 0.3 }
+                }).toDestination();
+                synth.volume.value = -9;
+            }
+            if (!drumSynth) {
+                drumSynth = new Tone.MembraneSynth().toDestination();
+                drumSynth.volume.value = -10;
+            }
+            const now = Tone.now();
+            if (type === 'correct') {
+                synth.triggerAttackRelease(['C5', 'E5'], '16n', now);
+                synth.triggerAttackRelease(['G5', 'C6'], '8n', now + 0.08);
+            } else if (type === 'wrong') {
+                drumSynth.triggerAttackRelease('G1', '8n', now);
+                synth.triggerAttackRelease(['Eb3', 'D3'], '8n', now + 0.04);
+            } else if (type === 'click') {
+                synth.triggerAttackRelease('A4', '32n', now);
+            } else if (type === 'march') {
+                drumSynth.triggerAttackRelease('C2', '16n', now);
+                drumSynth.triggerAttackRelease('G1', '16n', now + 0.12);
+            } else if (type === 'cannon') {
+                drumSynth.triggerAttackRelease('E1', '4n', now);
+                synth.triggerAttackRelease(['G4', 'B4', 'D5'], '16n', now + 0.08);
+            } else if (type === 'win') {
+                synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
+                synth.triggerAttackRelease(['D5', 'F#5', 'A5'], '8n', now + 0.14);
+                synth.triggerAttackRelease(['E5', 'G5', 'B5'], '8n', now + 0.28);
+                synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n', now + 0.42);
+            }
+        } catch (e) {}
+    }
+
+    function toggleSound() {
+        appState.soundEnabled = !appState.soundEnabled;
+        document.getElementById('sound-icon').className = appState.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+        showToast(appState.soundEnabled ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم الصوت', 'info');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, variant = 'success') {
+        const box = document.getElementById('toast-box');
+        const icon = document.getElementById('toast-icon');
+        document.getElementById('toast-msg').textContent = msg;
+        icon.className = variant === 'error'
+            ? 'fa-solid fa-shield-xmark text-rose-400 shrink-0'
+            : variant === 'info'
+                ? 'fa-solid fa-compass text-sky-300 shrink-0'
+                : 'fa-solid fa-crown text-gold-400 shrink-0';
+        box.classList.remove('opacity-0', 'translate-y-2');
+        box.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            box.classList.add('opacity-0', 'translate-y-2');
+            box.classList.remove('opacity-100', 'translate-y-0');
+        }, 2900);
+    }
+
+    function copyTextSafe(text) {
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ رابط ساحة الدرس بنجاح!');
+        } catch (e) {
+            showToast('يمكنك تحديد الرابط ونسخه يدوياً', 'info');
+        }
+    }
+
+    // حفظ وتحميل التقدم
+    function loadProgress() {
+        try {
+            const raw = localStorage.getItem('hellenistic_arenas_v2');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                appState.xp = parsed.xp || 0;
+                appState.stars = { ...appState.stars, ...(parsed.stars || {}) };
+                appState.completed = { ...appState.completed, ...(parsed.completed || {}) };
+                if (parsed.customBaseUrl) appState.customBaseUrl = parsed.customBaseUrl;
+            }
+        } catch (e) {}
+        updateDashboardUI();
+    }
+    function saveProgress() {
+        try {
+            localStorage.setItem('hellenistic_arenas_v2', JSON.stringify({
+                xp: appState.xp,
+                stars: appState.stars,
+                completed: appState.completed,
+                customBaseUrl: appState.customBaseUrl
+            }));
+        } catch (e) {}
+        updateDashboardUI();
+    }
+    function addXP(points, label = null) {
+        appState.xp += points;
+        saveProgress();
+        spawnFloatingText(label || `+${points} XP`);
+    }
+    function recordLessonCompletion(key, earnedStars) {
+        appState.completed[key] = true;
+        if (earnedStars > appState.stars[key]) appState.stars[key] = earnedStars;
+        saveProgress();
+    }
+    function updateDashboardUI() {
+        document.getElementById('header-xp').textContent = appState.xp;
+        const completedCount = Object.values(appState.completed).filter(Boolean).length;
+        const totalStars = Object.values(appState.stars).reduce((a, b) => a + b, 0);
+        document.getElementById('home-progress-text').textContent = `${completedCount} / 4 ساحات`;
+        document.getElementById('home-progress-bar').style.width = `${(completedCount / 4) * 100}%`;
+        document.getElementById('home-stars').textContent = `${totalStars} / 12`;
+
+        let rank = 'مجند تاريخي';
+        if (totalStars >= 11) rank = 'باسيليوس المؤرخين 👑';
+        else if (totalStars >= 7) rank = 'قائد ديادوخوي خبير';
+        else if (totalStars >= 3) rank = 'استراتيجي هللينستي';
+        document.getElementById('home-rank').textContent = rank;
+
+        ['lesson1', 'lesson2', 'lesson3', 'final'].forEach(k => {
+            const el = document.getElementById(`badge-${k}`);
+            if (el) {
+                const s = appState.stars[k] || 0;
+                el.textContent = '★'.repeat(s) + '☆'.repeat(3 - s);
+            }
+        });
+    }
+
+    /* =========================================================================
+       2. نظام التنقل وتوجيه أكواد الـ QR
+       ========================================================================= */
+    let currentView = 'home';
+    function navigateTo(viewName, fromQR = false) {
+        stopArenaLoops();
+        playSFX('click');
+        currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+        const target = document.getElementById(`view-${viewName}`);
+        if (target) target.classList.remove('hidden');
+
+        const banner = document.getElementById('qr-entry-banner');
+        if (fromQR && viewName !== 'home' && viewName !== 'qr') {
+            const labels = {
+                lesson1: 'تم فتح ساحة الدرس الأول عبر رمز QR — تفكك إمبراطورية الإسكندر والديادوخوي',
+                lesson2: 'تم فتح ساحة الدرس الثاني عبر رمز QR — قافلة التترابوليس وحصن أفاميا',
+                lesson3: 'تم فتح ساحة الدرس الثالث عبر رمز QR — ميدان النسر الروماني وأكروبول برجامون',
+                final: 'تم فتح التحدي الشامل عبر رمز QR — رادار الخريطة الصماء وكأس المؤرخ'
+            };
+            document.getElementById('qr-entry-text').textContent = labels[viewName] || '';
+            banner.classList.remove('hidden');
+        } else {
+            banner.classList.add('hidden');
+        }
+
+        if (viewName === 'lesson1') initLesson1();
+        if (viewName === 'lesson2') initLesson2();
+        if (viewName === 'lesson3') initLesson3();
+        if (viewName === 'final') initFinalGame();
+        if (viewName === 'qr') renderAllQRCodes();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkQRRouteOnLoad() {
+        const params = new URLSearchParams(window.location.search);
+        const lp = (params.get('lesson') || window.location.hash.replace('#', '')).toLowerCase();
+        if (lp === '1' || lp === 'lesson1') navigateTo('lesson1', true);
+        else if (lp === '2' || lp === 'lesson2') navigateTo('lesson2', true);
+        else if (lp === '3' || lp === 'lesson3') navigateTo('lesson3', true);
+        else if (lp === 'final' || lp === '4' || lp === 'exam') navigateTo('final', true);
+        else if (lp === 'qr') navigateTo('qr', false);
+    }
+
+    /* =========================================================================
+       3. ساحة الدرس الأول:
+          - الساحة 1: طاولة الحرب الملكية التفاعلية (فتح المرزبانيات بحركة جيوش)
+          - الساحة 2: معركة فيلة سلوقس الحربية على خط الزمن (Canvas حي ومتحرك)
+          - الساحة 3: مجلس قرارات القادة (أسئلة استنتاجية)
+       ========================================================================= */
+    const l1Commanders = [
+        { id: 'antipater', name: 'أنتيباتر', region: 'مقدونيا واليونان', x: 0.16, y: 0.30, color: '#9e263f', emblem: '🛡️', note: 'أخمد الحرب اللامية (322 ق.م) وتولى الوصاية لاحقاً.' },
+        { id: 'lysimachus', name: 'ليسيماخوس', region: 'إقليم ثراقيا', x: 0.28, y: 0.20, color: '#7c3aed', emblem: '⚔️', note: 'حكم ثراقيا الاستراتيجية حتى هزيمته في كوروبيديون (281 ق.م).' },
+        { id: 'antigonus', name: 'أنتيجونوس', region: 'فريجيا وآسيا الصغرى', x: 0.45, y: 0.36, color: '#d97706', emblem: '🦅', note: 'صار القائد العام في آسيا وقُتل في معركة إبسوس (301 ق.م).' },
+        { id: 'ptolemy', name: 'بطلميوس بن لاجوس', region: 'مصر وليبيا', x: 0.41, y: 0.76, color: '#0284c7', emblem: '🏺', note: 'اختار مصر لمواردها الوفيرة وحدودها الطبيعية المحصنة.' },
+        { id: 'seleucus', name: 'سلوقس الأول', region: 'ولاية بابل (321 ق.م)', x: 0.78, y: 0.56, color: '#059669', emblem: '🐘', note: 'نال بابل في تريباراديسوس (321 ق.م) وأسس الدولة السلوقية.' }
+    ];
+
+    const l1TimelineGates = [
+        { year: '323 ق.م', title: 'مؤتمر بابل', short: 'مؤتمر بابل', desc: 'وصاية بيرديكاس وتوزيع المرزبانيات واشتراك فيليب أريدايوس والإسكندر الرابع' },
+        { year: '321 ق.م', title: 'اتفاقية تريباراديسوس', short: 'تريباراديسوس', desc: 'مقتل بيرديكاس في مصر، انتقال الوصاية لأنتيباتر ونيل سلوقس بابل' },
+        { year: '306 ق.م', title: 'معركة سلاميس وإعلان الملكية', short: 'سلاميس (باسيليوس)', desc: 'انتصار ديميتريوس بحرياً وإعلان الديادوخوي أنفسهم ملوكاً' },
+        { year: '301 ق.م', title: 'معركة إبسوس الحاسمة', short: 'معركة إبسوس', desc: 'حسمها سلوقس بفيلته الحربية ومقتل أنتيجونوس وتوسع السلوقيين' },
+        { year: '281 ق.م', title: 'معركة كوروبيديون', short: 'كوروبيديون', desc: 'انتصار سلوقس على ليسيماخوس واستقرار الممالك الهللينستية الثلاث' }
+    ];
+
+    const l1Quizzes = [
+        {
+            q: 'لماذا اختار بطلميوس بن لاجوس ولاية مصر تحديداً في مؤتمر بابل (323 ق.م)؟',
+            options: ['لقربها من حدود الهند وطرق الحرير', 'لبعدها النسبي عن بؤر الصراع ومواردها الوفيرة وحدودها الطبيعية المحصنة', 'لأنها كانت عاصمة الأسرة الأرجيدية', 'بسبب تمركز أسطول ديميتريوس بها'],
+            ans: 1,
+            explain: 'اختيار مصر كان قراراً استراتيجياً مكّن بطلميوس من تأسيس مملكة مستقلة مستقرة بعيداً عن صراعات آسيا.'
+        },
+        {
+            q: 'ما الحدث الذي أنهى فعلياً فكرة الإمبراطورية المقدونية الموحدة بين عامي 306 و305 ق.م؟',
+            options: ['اندلاع الحرب اللامية في أثينا', 'وفاة فيليب أريدايوس في مقدونيا', 'اتخاذ القادة لقب الملك (باسيليوس) عقب معركة سلاميس بقبرص', 'معركة كوروبيديون في الأناضول'],
+            ans: 2,
+            explain: 'بعد انتصار ديميتريوس في سلاميس، أعلن أنتيجونوس وابنه نفسيهما ملكين فتبعهما بطلميوس وسلوقس وليسيماخوس وكاسندر.'
+        },
+        {
+            q: 'كيف انطوت صفحة الأسرة الأرجيدية (أسرة الإسكندر الأكبر) نهائياً؟',
+            options: ['بمقتل بيرديكاس وكراتيروس عام 321 ق.م', 'باغتيال فيليب أريدايوس (317 ق.م) ثم قتل الإسكندر الرابع وأمه روكسانا على يد كاسندر', 'بتنازل روكسانا لسلوقس الأول', 'بهزيمة أنتيجونوس في إبسوس'],
+            ans: 1,
+            explain: 'أطاحت صراعات النفوذ بالشرعية الملكية، وقتل كاسندر الإسكندر الرابع وأمه روكسانا سراً نحو 310-309 ق.م.'
+        }
+    ];
+
+    let l1State = {};
+    function initLesson1() {
+        stopArenaLoops();
+        l1State = {
+            stage: 1,
+            errors: 0,
+            selectedCmd: null,
+            conquered: [],
+            marchAnim: null, // { fromX, fromY, toX, toY, t, color, emblem }
+            particles: [],
+            lastNote: '',
+            // ساحة 2 (معركة فيلة خط الزمن)
+            gateIdx: 0,
+            elephantX: 0.12,
+            charging: false,
+            chargeTargetX: 0.12,
+            dust: [],
+            gateOptions: [],
+            // ساحة 3
+            quizIndex: 0,
+            quizLocked: false
+        };
+        renderL1();
+    }
+
+    function renderL1() {
+        stopArenaLoops();
+        document.getElementById('l1-stage-pill').textContent = `الساحة ${l1State.stage} من 3`;
+        [1, 2, 3].forEach(n => {
+            document.getElementById(`l1-step-${n}`).className = n <= l1State.stage
+                ? 'h-2 rounded-full bg-gold-400 transition-all'
+                : 'h-2 rounded-full bg-obsidian-700 transition-all';
+        });
+
+        const box = document.getElementById('l1-container');
+
+        if (l1State.stage === 1) {
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-gold-300 bg-crimson-900 px-2.5 py-0.5 rounded-full">الساحة 1 • طاولة الحرب الملكية</span>
+                        <h3 class="font-serif text-lg sm:text-2xl font-bold text-white mt-1">أرسل كل قائد إلى مرزبانيته على الخريطة الحية (${l1State.conquered.length}/5)</h3>
+                    </div>
+                    <div class="text-xs text-stone-300 bg-obsidian-950/70 px-3 py-1.5 rounded-xl border border-gold-500/30">
+                        <i class="fa-solid fa-hand-pointer text-gold-400 ml-1"></i> اختر قائداً من الأسفل ثم اضغط إقليمه على الخريطة
+                    </div>
+                </div>
+
+                <!-- ساحة كانفس طاولة الحرب -->
+                <div class="arena-canvas-wrap mb-4">
+                    <canvas id="l1-map-canvas"></canvas>
+                </div>
+
+                ${l1State.lastNote ? `
+                    <div class="bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm rounded-xl p-3 mb-4 flex items-center gap-2 animate-pop">
+                        <i class="fa-solid fa-scroll text-gold-400"></i>
+                        <span>${l1State.lastNote}</span>
+                    </div>
+                ` : ''}
+
+                <!-- أختام القادة (متوافقة مع اللمس) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    ${l1Commanders.map(c => {
+                        const done = l1State.conquered.includes(c.id);
+                        const active = l1State.selectedCmd === c.id;
+                        return `
+                            <button onclick="l1PickCommander('${c.id}')" ${done ? 'disabled' : ''}
+                                class="p-3 rounded-2xl border-2 text-center transition flex flex-col items-center gap-1 min-h-[68px] justify-center
+                                ${done ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300 opacity-65' :
+                                  active ? 'bg-gradient-to-b from-gold-400 to-gold-600 border-gold-200 text-obsidian-950 shadow-lg scale-[1.03]' :
+                                  'bg-obsidian-800/90 border-gold-500/30 hover:border-gold-300 text-white'}">
+                                <span class="text-xl">${done ? '🚩' : c.emblem}</span>
+                                <span class="font-extrabold text-xs sm:text-sm leading-tight">${c.name}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            startL1WarTableCanvas();
+        } else if (l1State.stage === 2) {
+            if (!l1State.gateOptions.length) prepareL1GateOptions();
+            const currentNum = l1State.gateIdx + 1;
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-gold-300 bg-crimson-900 px-2.5 py-0.5 rounded-full">الساحة 2 • معركة فيلة إبسوس وخط الزمن</span>
+                        <h3 class="font-serif text-lg sm:text-2xl font-bold text-white mt-1">قُد فيلة سلوقس لاختراق البوابة التاريخية رقم (${currentNum} من 5)</h3>
+                    </div>
+                    <span class="text-xs font-extrabold bg-obsidian-950 text-gold-300 px-3 py-1.5 rounded-xl border border-gold-500/35">
+                        من 323 ق.م ← إلى 281 ق.م
+                    </span>
+                </div>
+
+                <!-- ساحة معركة الفيلة الحية -->
+                <div class="arena-canvas-wrap mb-4">
+                    <canvas id="l1-battle-canvas"></canvas>
+                </div>
+
+                <!-- أزرار اختيار البوابة التالية (الأقدم فالأحدث) -->
+                <p class="text-xs sm:text-sm text-gold-200 font-bold mb-2.5 text-center">
+                    <i class="fa-solid fa-bolt text-gold-400 ml-1"></i>
+                    أي محطة تاريخية يجب أن يخترقها الجيش الآن (بالترتيب الزمني الصحيح)؟
+                </p>
+                <div class="grid sm:grid-cols-3 gap-2.5">
+                    ${l1State.gateOptions.map((g, i) => `
+                        <button id="l1-gate-btn-${i}" onclick="l1ChargeGate('${g.title}', ${i})"
+                            class="btn-crimson-3d p-3.5 rounded-2xl text-right flex flex-col justify-between min-h-[82px]">
+                            <div class="font-extrabold text-sm text-gold-200 flex items-center justify-between gap-2">
+                                <span>${g.title}</span>
+                                <i class="fa-solid fa-chess-rook text-gold-400/80"></i>
+                            </div>
+                            <p class="text-[11px] text-stone-200/85 mt-1 leading-snug">${g.desc}</p>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            startL1ElephantCanvas();
+        } else {
+            renderQuizStage(box, l1Quizzes, l1State, 'l1', () =>
+                finishLesson('lesson1', l1State.errors, 'لقد سيطرت على طاولة حرب بابل وتريباراديسوس وقُدت فيلة سلوقس عبر خط زمن حروب الديادوخوي ببراعة!')
+            );
+        }
+    }
+
+    function l1PickCommander(id) {
+        playSFX('click');
+        l1State.selectedCmd = id;
+        renderL1();
+    }
+
+    // كانفس طاولة الحرب الملكية التفاعلي (الساحة 1 - الدرس 1)
+    function startL1WarTableCanvas() {
+        const canvas = document.getElementById('l1-map-canvas');
+        if (!canvas) return;
+        let { ctx, w, h } = setupHiDPICanvas(canvas, 16 / 9, 250, 380);
+        let tick = 0;
+
+        // دالة إطلاق شرارات النصر عند فتح إقليم
+        function burst(px, py, color) {
+            for (let i = 0; i < 24; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = Math.random() * 3.5 + 1.2;
+                l1State.particles.push({ x: px, y: py, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color });
+            }
+        }
+
+        function handleTap(e) {
+            const rect = canvas.getBoundingClientRect();
+            const px = (e.clientX - rect.left);
+            const py = (e.clientY - rect.top);
+
+            for (const c of l1Commanders) {
+                const cx = c.x * w;
+                const cy = c.y * h;
+                const dist = Math.hypot(px - cx, py - cy);
+                if (dist <= Math.max(30, w * 0.068)) {
+                    if (l1State.conquered.includes(c.id)) return;
+                    if (!l1State.selectedCmd) {
+                        showToast('اختر أحد القادة من الأختام بالأسفل أولاً!', 'info');
+                        return;
+                    }
+                    if (l1State.selectedCmd === c.id) {
+                        playSFX('march');
+                        l1State.conquered.push(c.id);
+                        l1State.selectedCmd = null;
+                        l1State.lastNote = `${c.name} ← ${c.region}: ${c.note}`;
+                        l1State.marchAnim = { fromX: w * 0.5, fromY: h * 0.95, toX: cx, toY: cy, t: 0, color: c.color, emblem: c.emblem };
+                        burst(cx, cy, '#f0d386');
+                        addXP(20, '+20 XP فتح إقليم!');
+                        if (l1State.conquered.length === l1Commanders.length) {
+                            setTimeout(() => { l1State.stage = 2; renderL1(); }, 1050);
+                        } else {
+                            // تحديث الأزرار السفلية فقط دون إعادة إنشاء الكانفس
+                            setTimeout(() => renderL1(), 450);
+                        }
+                    } else {
+                        playSFX('wrong');
+                        l1State.errors++;
+                        canvas.parentElement.classList.add('animate-shake');
+                        setTimeout(() => canvas.parentElement.classList.remove('animate-shake'), 380);
+                        showToast(`هذا إقليم «${c.region}»! اختر القائد الصحيح له.`, 'error');
+                    }
+                    return;
+                }
+            }
+        }
+
+        canvas.addEventListener('pointerdown', handleTap);
+
+        function draw() {
+            tick += 0.04;
+            ctx.clearRect(0, 0, w, h);
+
+            // خلفية البحر المتوسط وبحر إيجة (تدرج ليلي مضيء)
+            const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
+            seaGrad.addColorStop(0, '#0d2633');
+            seaGrad.addColorStop(1, '#12384a');
+            ctx.fillStyle = seaGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // أمواج متحركة لطيفة
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.12)';
+            ctx.lineWidth = 1.5;
+            for (let row = 0; row < 6; row++) {
+                ctx.beginPath();
+                const yy = (row + 0.5) * (h / 6);
+                for (let xx = 0; xx <= w; xx += 24) {
+                    const dy = Math.sin(xx * 0.03 + tick + row) * 3;
+                    if (xx === 0) ctx.moveTo(xx, yy + dy);
+                    else ctx.lineTo(xx, yy + dy);
+                }
+                ctx.stroke();
+            }
+
+            // رسم اليابسة: البلقان + الأناضول + الشام والعراق + مصر
+            ctx.fillStyle = '#2d231c';
+            ctx.strokeStyle = 'rgba(226, 184, 87, 0.45)';
+            ctx.lineWidth = 2;
+
+            // البلقان ومقدونيا وثراقيا
+            ctx.beginPath();
+            ctx.moveTo(0, 0); ctx.lineTo(w * 0.36, 0); ctx.lineTo(w * 0.33, h * 0.30);
+            ctx.lineTo(w * 0.22, h * 0.46); ctx.lineTo(w * 0.08, h * 0.42); ctx.lineTo(0, h * 0.35);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            // آسيا الصغرى والشام والرافدين
+            ctx.beginPath();
+            ctx.moveTo(w * 0.36, h * 0.22); ctx.lineTo(w, h * 0.12); ctx.lineTo(w, h * 0.92);
+            ctx.lineTo(w * 0.62, h * 0.85); ctx.lineTo(w * 0.56, h * 0.56); ctx.lineTo(w * 0.34, h * 0.50);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            // مصر وليبيا
+            ctx.beginPath();
+            ctx.moveTo(w * 0.16, h * 0.64); ctx.lineTo(w * 0.56, h * 0.64);
+            ctx.lineTo(w * 0.58, h); ctx.lineTo(w * 0.12, h);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            // نهر النيل ودجلة والفرات
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(w * 0.43, h * 0.65); ctx.quadraticCurveTo(w * 0.41, h * 0.82, w * 0.44, h); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(w * 0.66, h * 0.26); ctx.quadraticCurveTo(w * 0.74, h * 0.55, w * 0.88, h * 0.85); ctx.stroke();
+
+            // خطوط طرق الحملات الملكية من بابل
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = 'rgba(240, 211, 134, 0.22)';
+            ctx.lineWidth = 1.5;
+            const babylon = l1Commanders[4];
+            l1Commanders.slice(0, 4).forEach(c => {
+                ctx.beginPath();
+                ctx.moveTo(babylon.x * w, babylon.y * h);
+                ctx.lineTo(c.x * w, c.y * h);
+                ctx.stroke();
+            });
+            ctx.setLineDash([]);
+
+            // رسم نقاط المرزبانيات
+            l1Commanders.forEach(c => {
+                const cx = c.x * w;
+                const cy = c.y * h;
+                const done = l1State.conquered.includes(c.id);
+                const pulse = 1 + Math.sin(tick * 2.2) * 0.16;
+
+                if (!done) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 24 * pulse, 0, Math.PI * 2);
+                    ctx.fillStyle = l1State.selectedCmd ? 'rgba(240, 211, 134, 0.22)' : 'rgba(240, 211, 134, 0.1)';
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+                    ctx.fillStyle = c.color + '44';
+                    ctx.fill();
+                }
+
+                // الدائرة الرئيسية للقلعة
+                ctx.beginPath();
+                ctx.arc(cx, cy, 17, 0, Math.PI * 2);
+                ctx.fillStyle = done ? c.color : '#1f1625';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = done ? '#faecc2' : '#e2b857';
+                ctx.stroke();
+
+                // رمز
+                ctx.font = '15px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(done ? c.emblem : '🏰', cx, cy + 1);
+
+                // شارة اسم الإقليم
+                const label = done ? `${c.name}` : c.region;
+                ctx.font = `800 ${w < 430 ? 10 : 12}px Cairo, sans-serif`;
+                const tw = ctx.measureText(label).width + 16;
+                const lx = Math.max(tw / 2 + 4, Math.min(w - tw / 2 - 4, cx));
+                const ly = cy + 29;
+                ctx.fillStyle = done ? 'rgba(6, 78, 59, 0.92)' : 'rgba(15, 10, 20, 0.88)';
+                roundRect(ctx, lx - tw / 2, ly - 10, tw, 20, 6);
+                ctx.fill();
+                ctx.strokeStyle = done ? '#34d399' : 'rgba(226, 184, 87, 0.55)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.fillStyle = done ? '#d1fae5' : '#faecc2';
+                ctx.fillText(label, lx, ly + 1);
+            });
+
+            // حركة المسيرة العسكرية عند التوزيع الصحيح
+            if (l1State.marchAnim) {
+                const m = l1State.marchAnim;
+                m.t += 0.06;
+                const mx = m.fromX + (m.toX - m.fromX) * Math.min(1, m.t);
+                const my = m.fromY + (m.toY - m.fromY) * Math.min(1, m.t);
+                ctx.beginPath();
+                ctx.arc(mx, my, 14, 0, Math.PI * 2);
+                ctx.fillStyle = m.color;
+                ctx.fill();
+                ctx.font = '16px sans-serif';
+                ctx.fillText(m.emblem, mx, my + 1);
+                if (m.t >= 1) l1State.marchAnim = null;
+            }
+
+            // جسيمات الشرارات
+            for (let i = l1State.particles.length - 1; i >= 0; i--) {
+                const p = l1State.particles[i];
+                p.x += p.vx; p.y += p.vy; p.life -= 0.03;
+                if (p.life <= 0) { l1State.particles.splice(i, 1); continue; }
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            registerLoop(requestAnimationFrame(draw));
+        }
+        draw();
+    }
+
+    function prepareL1GateOptions() {
+        const correct = l1TimelineGates[l1State.gateIdx];
+        const distractors = l1TimelineGates.filter((_, idx) => idx !== l1State.gateIdx)
+            .sort(() => Math.random() - 0.5).slice(0, 2);
+        l1State.gateOptions = [correct, ...distractors].sort(() => Math.random() - 0.5);
+    }
+
+    function l1ChargeGate(pickedTitle, btnIdx) {
+        if (l1State.charging) return;
+        const expected = l1TimelineGates[l1State.gateIdx];
+        if (pickedTitle === expected.title) {
+            playSFX('cannon');
+            l1State.charging = true;
+            addXP(25, `+25 XP ${expected.year}!`);
+            showToast(`اختراق ساحق! ${expected.year} — ${expected.title}`);
+            l1State.gateIdx++;
+            l1State.chargeTargetX = 0.12 + (l1State.gateIdx / l1TimelineGates.length) * 0.78;
+
+            setTimeout(() => {
+                l1State.charging = false;
+                if (l1State.gateIdx >= l1TimelineGates.length) {
+                    l1State.stage = 3;
+                    renderL1();
+                } else {
+                    prepareL1GateOptions();
+                    renderL1();
+                }
+            }, 900);
+        } else {
+            playSFX('wrong');
+            l1State.errors++;
+            const btn = document.getElementById(`l1-gate-btn-${btnIdx}`);
+            if (btn) {
+                btn.classList.add('animate-shake');
+                setTimeout(() => btn.classList.remove('animate-shake'), 400);
+            }
+            showToast('ارتدّت الفيلة! هذا الحدث ليس التالي في الترتيب الزمني.', 'error');
+        }
+    }
+
+    // كانفس ساحة معركة فيلة سلوقس الحربية (الساحة 2 - الدرس 1)
+    function startL1ElephantCanvas() {
+        const canvas = document.getElementById('l1-battle-canvas');
+        if (!canvas) return;
+        let { ctx, w, h } = setupHiDPICanvas(canvas, 21 / 9, 200, 270);
+        let tick = 0;
+
+        function draw() {
+            tick += 0.06;
+            ctx.clearRect(0, 0, w, h);
+
+            // سماء غروب المعركة في الأناضول
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.68);
+            sky.addColorStop(0, '#1e1026');
+            sky.addColorStop(0.55, '#6b2232');
+            sky.addColorStop(1, '#d9833b');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h * 0.68);
+
+            // قرص الشمس المتوهج
+            ctx.beginPath();
+            ctx.arc(w * 0.82, h * 0.32, 28, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+            ctx.fill();
+
+            // جبال بعيدة
+            ctx.fillStyle = '#2c1521';
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.68);
+            ctx.lineTo(w * 0.18, h * 0.44); ctx.lineTo(w * 0.38, h * 0.62);
+            ctx.lineTo(w * 0.62, h * 0.40); ctx.lineTo(w * 0.85, h * 0.58);
+            ctx.lineTo(w, h * 0.46); ctx.lineTo(w, h * 0.68);
+            ctx.closePath(); ctx.fill();
+
+            // أرض ساحة المعركة
+            const ground = ctx.createLinearGradient(0, h * 0.68, 0, h);
+            ground.addColorStop(0, '#4e3322');
+            ground.addColorStop(1, '#23140d');
+            ctx.fillStyle = ground;
+            ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+            // مسار خط الزمن المضيء
+            ctx.strokeStyle = 'rgba(240, 211, 134, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.08, h * 0.78);
+            ctx.lineTo(w * 0.92, h * 0.78);
+            ctx.stroke();
+
+            // رسم البوابات الخمس
+            l1TimelineGates.forEach((g, idx) => {
+                const gx = w * (0.22 + idx * 0.175);
+                const gy = h * 0.72;
+                const cleared = idx < l1State.gateIdx;
+                const isNext = idx === l1State.gateIdx;
+
+                // برج/بوابة
+                ctx.fillStyle = cleared ? '#059669' : (isNext ? '#c89634' : '#4a2e2b');
+                roundRect(ctx, gx - 14, gy - 36, 28, 38, 5);
+                ctx.fill();
+                ctx.strokeStyle = cleared ? '#6ee7b7' : '#faecc2';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.font = '15px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(cleared ? '🚩' : (isNext ? '⚔️' : '🔒'), gx, gy - 16);
+
+                // شارة التاريخ للبوابات المفتوحة
+                ctx.font = `800 ${w < 430 ? 9 : 11}px Cairo, sans-serif`;
+                ctx.fillStyle = cleared ? '#a7f3d0' : '#f0d386';
+                ctx.fillText(cleared ? g.year : `#${idx + 1}`, gx, gy + 20);
+            });
+
+            // تحريك جيش فيلة سلوقس بسلاسة
+            const targetX = l1State.charging ? l1State.chargeTargetX : (0.09 + l1State.gateIdx * 0.175);
+            l1State.elephantX += (targetX - l1State.elephantX) * 0.09;
+            const ex = l1State.elephantX * w;
+            const bob = Math.sin(tick * 3.5) * (l1State.charging ? 4.5 : 1.8);
+            const ey = h * 0.67 + bob;
+
+            // غبار حركة الفيلة
+            if (l1State.charging || Math.random() < 0.25) {
+                l1State.dust.push({ x: ex - 14, y: h * 0.76, r: Math.random() * 5 + 3, life: 1 });
+            }
+            for (let i = l1State.dust.length - 1; i >= 0; i--) {
+                const d = l1State.dust[i];
+                d.x -= 1.2; d.y -= 0.4; d.r += 0.2; d.life -= 0.04;
+                if (d.life <= 0) { l1State.dust.splice(i, 1); continue; }
+                ctx.fillStyle = `rgba(217, 169, 108, ${d.life * 0.45})`;
+                ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+            }
+
+            // راية سلوقس والفيل الحربي
+            ctx.save();
+            ctx.translate(ex, ey);
+            ctx.font = `${w < 430 ? 30 : 38}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.scale(-1, 1); // توجيه الفيل لليمين نحو البوابات
+            ctx.fillText('🐘', 0, 0);
+            ctx.restore();
+
+            ctx.font = 'bold 11px Cairo, sans-serif';
+            ctx.fillStyle = '#faecc2';
+            ctx.textAlign = 'center';
+            ctx.fillText('فيلة سلوقس', ex, ey - 24);
+
+            registerLoop(requestAnimationFrame(draw));
+        }
+        draw();
+    }
+
+    /* =========================================================================
+       4. ساحة الدرس الثاني:
+          - الساحة 1: قافلة التترابوليس الحية (مركبة ملكية تتحرك وتشيد الأعمدة على الخريطة)
+          - الساحة 2: معركة حصن أفاميا (ساحة حصار حية مع مقذوفات ودرع الحصن)
+       ========================================================================= */
+    const l2Cities = [
+        { id: 'antioch', name: 'أنطاكية على العاصي', x: 0.42, y: 0.36, clue: 'العاصمة الرئيسية للسلوقيين (300 ق.م) ونافست الإسكندرية ثقافياً.', fact: 'تجاوز سكان أنطاكية نصف مليون نسمة لتصبح ثالث أكبر مدن العالم القديم.' },
+        { id: 'pieria', name: 'سلوقية بييريا', x: 0.31, y: 0.41, clue: 'الميناء البحري الرئيسي لمدينة أنطاكية على ساحل البحر المتوسط.', fact: 'ربطت القوافل الآسيوية بملاحة شرق البحر المتوسط.' },
+        { id: 'laodicea', name: 'اللاذقية البحرية', x: 0.32, y: 0.56, clue: 'ميناء ومدينة ساحلية جنوب سلوقية بييريا ضمن التترابوليس السورية.', fact: 'من أهم الثغور التجارية التي أسسها سلوقس الأول بالشام.' },
+        { id: 'apamea', name: 'أفاميا', x: 0.46, y: 0.56, clue: 'احتضنت بيت المال السلوقي ومعسكرات الجيش والفيلة الحربية وشارعها المعمد.', fact: 'القاعدة العسكرية والمالية الأولى في منظومة التترابوليس.' },
+        { id: 'coele', name: 'سورية الجوفاء', x: 0.39, y: 0.79, clue: 'جنوب الشام وفلسطين، محور الحروب السورية الست بين السلوقيين والبطالمة.', fact: 'حسمها أنطيوخس الثالث بانتصاره في معركة بانيوم (198 ق.م).' },
+        { id: 'seleucia', name: 'سلوقية على دجلة', x: 0.80, y: 0.65, clue: 'العاصمة الشرقية في العراق (305 ق.م) بدلاً من بابل القديمة.', fact: 'مثّلت محور تجارة التوابل والحرير القادمة من الهند والخليج العربي.' }
+    ];
+
+    const l2SiegeWaves = [
+        {
+            enemy: 'القبائل الغلاطية (275 ق.م)',
+            enemyIcon: '🪓',
+            q: 'اجتاحت القبائل الغلاطية آسيا الصغرى! بأي معركة وسلاح حسم أنطيوخس الأول الموقف ونال لقب «المنقذ سوتير»؟',
+            options: ['معركة الفيلة الحربية (275 ق.م)', 'معركة بيدنا البحرية', 'حرب خريمونيديس', 'معركة غزة'],
+            ans: 0,
+            explain: 'انتصر أنطيوخس الأول على الغلاطيين في «معركة الفيلة» (275 ق.م) فحفظ ممتلكات الدولة بالأناضول.'
+        },
+        {
+            enemy: 'تأمين طرق الإمبراطورية',
+            enemyIcon: '🐎',
+            q: 'لتأمين حدود الدولة المترامية وتوطين الجنود الإغريق والمقدونيين، ماذا أنشأ السلوقيون؟',
+            options: ['الأكروبول الجبلي', 'المستوطنات العسكرية الزراعية (الكاتويكيا)', 'مجمع الأسكليبيون', 'مكتبة البرشمان'],
+            ans: 1,
+            explain: 'دعمت مستوطنات «الكاتويكيا» الجيش السلوقي الذي جمع بين الفالانكس والفيلة والفرسان المدرعين (الكاتافراكت).'
+        },
+        {
+            enemy: 'الإنذار الروماني (188 ق.م)',
+            enemyIcon: '🦅',
+            q: 'عقب هزيمة أنطيوخس الثالث في ماغنيسيا (190 ق.م)، ماذا فرضت روما عليه في «معاهدة أفاميا»؟',
+            options: ['التخلي عن العراق والهضبة الإيرانية', 'التخلي عن آسيا الصغرى غرب جبال طوروس ودفع غرامة ضخمة', 'تسليم ميناء اللاذقية لمقدونيا', 'إلغاء اللغة الآرامية'],
+            ans: 1,
+            explain: 'أفقدت معاهدة أفاميا (188 ق.م) السلوقيين آسيا الصغرى ومهدت لصعود مملكة برجامون حليفة روما.'
+        },
+        {
+            enemy: 'بوبليوس لايناس (168 ق.م)',
+            enemyIcon: '⭕',
+            q: 'عندما زحف أنطيوخس الرابع نحو الإسكندرية عام 168 ق.م، ما الحدث الذي أرغمه على الانسحاب من مصر؟',
+            options: ['معركة رفح', 'يوم إليوسيس (دائرة المبعوث الروماني بوبليوس لايناس)', 'مؤتمر بابل', 'ثورة أريستونيكوس'],
+            ans: 1,
+            explain: 'رسم المبعوث الروماني بوبليوس لايناس دائرة حول أنطيوخس الرابع وأجبره على الانسحاب من مصر في «يوم إليوسيس».'
+        },
+        {
+            enemy: 'جحافل بومبيوس (63 ق.م)',
+            enemyIcon: '🏛️',
+            q: 'بعد خسارة العراق للفرثيين (129 ق.م)، مَن القائد الروماني الذي أسقط الدولة السلوقية نهائياً بالشام عام 63 ق.م؟',
+            options: ['بومبيوس', 'كراتيس المالي', 'أندريسكوس', 'بيرسيوس'],
+            ans: 0,
+            explain: 'أنهى القائد الروماني بومبيوس الوجود السياسي للدولة السلوقية عام 63 ق.م وحوّل الشام لولاية رومانية.'
+        }
+    ];
+
+    let l2State = {};
+    function initLesson2() {
+        stopArenaLoops();
+        l2State = {
+            stage: 1,
+            errors: 0,
+            cityIdx: 0,
+            builtIds: [],
+            caravan: { x: 0.80, y: 0.65, targetX: 0.80, targetY: 0.65, moving: false },
+            sparks: [],
+            lastFact: '',
+            // ساحة الحصار 2
+            waveIdx: 0,
+            fortressHP: 100,
+            enemyX: 0.88,
+            projectile: null,
+            waveLocked: false
+        };
+        renderL2();
+    }
+
+    function renderL2() {
+        stopArenaLoops();
+        document.getElementById('l2-stage-pill').textContent = `الساحة ${l2State.stage} من 2`;
+        document.getElementById('l2-step-1').className = 'h-2 rounded-full bg-aegean-400 transition-all';
+        document.getElementById('l2-step-2').className = l2State.stage >= 2
+            ? 'h-2 rounded-full bg-aegean-400 transition-all'
+            : 'h-2 rounded-full bg-obsidian-700 transition-all';
+
+        const box = document.getElementById('l2-container');
+
+        if (l2State.stage === 1) {
+            const target = l2Cities[l2State.cityIdx];
+            box.innerHTML = `
+                <div class="bg-gradient-to-l from-aegean-900 to-obsidian-900 border border-aegean-400/50 rounded-2xl p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-gold-300"><i class="fa-solid fa-compass ml-1"></i> وجّه القافلة الملكية لتأسيس مدينة (${l2State.cityIdx + 1}/6):</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">${target.name}</h3>
+                        <p class="text-xs sm:text-sm text-sky-100/90 mt-0.5">${target.clue}</p>
+                    </div>
+                    <div class="text-xs font-extrabold bg-aegean-700/80 text-gold-200 px-3 py-1.5 rounded-xl self-start sm:self-center whitespace-nowrap">
+                        🏛️ مُشيَّد: ${l2State.builtIds.length} / 6
+                    </div>
+                </div>
+
+                ${l2State.lastFact ? `
+                    <div class="bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm rounded-xl p-3 mb-3 flex items-center gap-2 animate-pop">
+                        <i class="fa-solid fa-lightbulb text-gold-400"></i>
+                        <span>${l2State.lastFact}</span>
+                    </div>
+                ` : ''}
+
+                <div class="arena-canvas-wrap">
+                    <canvas id="l2-caravan-canvas"></canvas>
+                </div>
+                <p class="text-[11px] text-stone-400 text-center mt-2.5">
+                    اضغط على النقطة المضيئة الصحيحة على الخريطة لتتحرك القافلة وتشيد أعمدة المدينة! (الساحل غرباً • الشام وسطاً • الرافدين شرقاً)
+                </p>
+            `;
+            startL2CaravanCanvas();
+        } else {
+            const wave = l2SiegeWaves[l2State.waveIdx];
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-sky-200 bg-aegean-900 px-2.5 py-0.5 rounded-full">الساحة 2 • الدفاع عن حصن أفاميا</span>
+                        <h3 class="font-serif text-lg sm:text-2xl font-bold text-white mt-1">موجة التحدي (${l2State.waveIdx + 1}/5): ${wave.enemy}</h3>
+                    </div>
+                    <div class="flex items-center gap-2 bg-obsidian-950 border border-gold-500/35 rounded-xl px-3 py-1.5 text-xs font-extrabold">
+                        <i class="fa-solid fa-heart text-rose-500"></i>
+                        <span>تماسك الحصن: <span id="l2-hp-val" class="text-gold-300">${l2State.fortressHP}%</span></span>
+                    </div>
+                </div>
+
+                <div class="arena-canvas-wrap mb-4">
+                    <canvas id="l2-siege-canvas"></canvas>
+                </div>
+
+                <div class="bg-obsidian-950/75 border border-gold-500/35 rounded-2xl p-4 sm:p-5">
+                    <h4 class="font-extrabold text-sm sm:text-lg text-gold-200 leading-relaxed mb-3.5">${wave.q}</h4>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                        ${wave.options.map((opt, idx) => `
+                            <button id="l2-wopt-${idx}" onclick="l2AnswerSiege(${idx})"
+                                class="text-right p-3.5 rounded-xl border-2 border-white/10 bg-obsidian-800 hover:border-gold-400 hover:bg-obsidian-700 font-bold text-xs sm:text-sm text-white transition flex items-center gap-2.5 min-h-[52px]">
+                                <span class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-300 flex items-center justify-center text-xs font-black shrink-0">${['أ','ب','ج','د'][idx]}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="l2-siege-fb" class="hidden mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm animate-pop"></div>
+                </div>
+            `;
+            startL2SiegeCanvas();
+        }
+    }
+
+    // كانفس خريطة قافلة التترابوليس الحية (الساحة 1 - الدرس 2)
+    function startL2CaravanCanvas() {
+        const canvas = document.getElementById('l2-caravan-canvas');
+        if (!canvas) return;
+        let { ctx, w, h } = setupHiDPICanvas(canvas, 16 / 9, 260, 390);
+        let tick = 0;
+
+        function spawnCitySparks(px, py) {
+            for (let i = 0; i < 26; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const sp = Math.random() * 3.2 + 1;
+                l2State.sparks.push({ x: px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1 });
+            }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (l2State.caravan.moving) return;
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+
+            for (const city of l2Cities) {
+                const cx = city.x * w;
+                const cy = city.y * h;
+                if (Math.hypot(px - cx, py - cy) <= Math.max(28, w * 0.065)) {
+                    if (l2State.builtIds.includes(city.id)) return;
+                    const expected = l2Cities[l2State.cityIdx];
+                    if (city.id === expected.id) {
+                        playSFX('march');
+                        l2State.caravan.targetX = city.x;
+                        l2State.caravan.targetY = city.y;
+                        l2State.caravan.moving = true;
+
+                        setTimeout(() => {
+                            playSFX('correct');
+                            l2State.caravan.moving = false;
+                            l2State.builtIds.push(city.id);
+                            l2State.lastFact = `${city.name}: ${city.fact}`;
+                            spawnCitySparks(cx, cy);
+                            addXP(20, `+20 XP ${city.name}!`);
+                            if (l2State.cityIdx + 1 >= l2Cities.length) {
+                                setTimeout(() => { l2State.stage = 2; renderL2(); }, 950);
+                            } else {
+                                l2State.cityIdx++;
+                                renderL2();
+                            }
+                        }, 520);
+                    } else {
+                        playSFX('wrong');
+                        l2State.errors++;
+                        canvas.parentElement.classList.add('animate-shake');
+                        setTimeout(() => canvas.parentElement.classList.remove('animate-shake'), 380);
+                        showToast('ليس هذا الموقع! راجع موقع البحر المتوسط ونهرَي دجلة والفرات.', 'error');
+                    }
+                    return;
+                }
+            }
+        });
+
+        function draw() {
+            tick += 0.04;
+            ctx.clearRect(0, 0, w, h);
+
+            // خلفية الصحراء والأرض الخصبة
+            const landGrad = ctx.createLinearGradient(0, 0, w, h);
+            landGrad.addColorStop(0, '#3a2d21');
+            landGrad.addColorStop(1, '#221811');
+            ctx.fillStyle = landGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // البحر المتوسط غرباً
+            ctx.fillStyle = '#0e3a4d';
+            ctx.beginPath();
+            ctx.moveTo(0, 0); ctx.lineTo(w * 0.31, 0);
+            ctx.quadraticCurveTo(w * 0.28, h * 0.5, w * 0.26, h);
+            ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+            // لمعان الموج
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 6; i++) {
+                const yw = (i + 0.6) * (h / 6);
+                ctx.beginPath();
+                ctx.moveTo(12, yw + Math.sin(tick + i) * 3);
+                ctx.quadraticCurveTo(w * 0.13, yw - Math.sin(tick + i) * 4, w * 0.24, yw + Math.sin(tick + i) * 3);
+                ctx.stroke();
+            }
+
+            ctx.font = `800 ${w < 430 ? 11 : 14}px Cairo, sans-serif`;
+            ctx.fillStyle = '#7dd3fc';
+            ctx.textAlign = 'center';
+            ctx.fillText('البحر المتوسط', w * 0.13, h * 0.54);
+
+            // جبال طوروس شمالاً
+            ctx.strokeStyle = '#c89634';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([9, 6]);
+            ctx.beginPath(); ctx.moveTo(w * 0.32, h * 0.20); ctx.lineTo(w * 0.62, h * 0.16); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.font = `800 ${w < 430 ? 10 : 12}px Cairo, sans-serif`;
+            ctx.fillStyle = '#f0d386';
+            ctx.fillText('⛰️ جبال طوروس (آسيا الصغرى)', w * 0.48, h * 0.12);
+
+            // نهرا دجلة والفرات
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.moveTo(w * 0.56, h * 0.22); ctx.quadraticCurveTo(w * 0.66, h * 0.56, w * 0.80, h * 0.96); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(w * 0.63, h * 0.21); ctx.quadraticCurveTo(w * 0.74, h * 0.52, w * 0.88, h * 0.96); ctx.stroke();
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = `700 ${w < 430 ? 10 : 11}px Cairo, sans-serif`;
+            ctx.fillText('نهرا دجلة والفرات', w * 0.63, h * 0.68);
+
+            // الهضبة الإيرانية
+            ctx.fillStyle = 'rgba(20, 15, 26, 0.72)';
+            roundRect(ctx, w * 0.76, h * 0.10, w * 0.21, 44, 10);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(226, 184, 87, 0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.fillStyle = '#faecc2';
+            ctx.fillText('الهضبة الإيرانية', w * 0.865, h * 0.10 + 18);
+            ctx.fillStyle = '#a8a29e';
+            ctx.font = `600 ${w < 430 ? 8.5 : 10}px Cairo, sans-serif`;
+            ctx.fillText('(نفوذ الفرثيين)', w * 0.865, h * 0.10 + 34);
+
+            // طرق التجارة الذهبية بين المدن المشيدة
+            if (l2State.builtIds.length > 1) {
+                ctx.strokeStyle = 'rgba(240, 211, 134, 0.55)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                l2State.builtIds.forEach((id, i) => {
+                    const c = l2Cities.find(x => x.id === id);
+                    if (i === 0) ctx.moveTo(c.x * w, c.y * h);
+                    else ctx.lineTo(c.x * w, c.y * h);
+                });
+                ctx.stroke();
+            }
+
+            // رسم مواقع المدن الست
+            l2Cities.forEach((c, idx) => {
+                const cx = c.x * w;
+                const cy = c.y * h;
+                const built = l2State.builtIds.includes(c.id);
+                const pulse = 1 + Math.sin(tick * 2.4 + idx) * 0.15;
+
+                if (!built) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 20 * pulse, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(240, 211, 134, 0.22)';
+                    ctx.fill();
+                }
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+                ctx.fillStyle = built ? '#059669' : '#7b1a2f';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#faecc2';
+                ctx.stroke();
+
+                ctx.font = built ? '14px sans-serif' : '900 12px Cairo, sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(built ? '🏛️' : String(idx + 1), cx, cy + 1);
+
+                if (built) {
+                    ctx.font = `800 ${w < 430 ? 9.5 : 11}px Cairo, sans-serif`;
+                    const tw = ctx.measureText(c.name).width + 14;
+                    ctx.fillStyle = 'rgba(6, 78, 59, 0.92)';
+                    roundRect(ctx, cx - tw / 2, cy - 32, tw, 18, 5);
+                    ctx.fill();
+                    ctx.fillStyle = '#ecfdf5';
+                    ctx.fillText(c.name, cx, cy - 22);
+                }
+            });
+
+            // حركة القافلة الملكية السلوقية بسلاسة
+            l2State.caravan.x += (l2State.caravan.targetX - l2State.caravan.x) * 0.12;
+            l2State.caravan.y += (l2State.caravan.targetY - l2State.caravan.y) * 0.12;
+            const kx = l2State.caravan.x * w;
+            const ky = l2State.caravan.y * h - 18 + Math.sin(tick * 4) * 2.5;
+            ctx.font = '24px sans-serif';
+            ctx.fillText('🐎', kx, ky);
+
+            // شرارات البناء
+            for (let i = l2State.sparks.length - 1; i >= 0; i--) {
+                const s = l2State.sparks[i];
+                s.x += s.vx; s.y += s.vy; s.life -= 0.03;
+                if (s.life <= 0) { l2State.sparks.splice(i, 1); continue; }
+                ctx.globalAlpha = s.life;
+                ctx.fillStyle = '#f0d386';
+                ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2); ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            registerLoop(requestAnimationFrame(draw));
+        }
+        draw();
+    }
+
+    // كانفس معركة حصن أفاميا (الساحة 2 - الدرس 2)
+    function startL2SiegeCanvas() {
+        const canvas = document.getElementById('l2-siege-canvas');
+        if (!canvas) return;
+        let { ctx, w, h } = setupHiDPICanvas(canvas, 21 / 9, 185, 250);
+        let tick = 0;
+
+        function draw() {
+            tick += 0.05;
+            ctx.clearRect(0, 0, w, h);
+
+            // سماء ليلية مشحونة بالتوتر
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+            sky.addColorStop(0, '#0a1929');
+            sky.addColorStop(1, '#1e3a5f');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h * 0.72);
+
+            // الأرض
+            ctx.fillStyle = '#2b2019';
+            ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+            // حصن أفاميا بشارعه المعمد على اليسار
+            ctx.fillStyle = '#d6c29f';
+            ctx.fillRect(w * 0.05, h * 0.34, w * 0.20, h * 0.38);
+            // أعمدة أفاميا
+            ctx.fillStyle = '#9c835d';
+            for (let c = 0; c < 4; c++) {
+                ctx.fillRect(w * 0.07 + c * (w * 0.045), h * 0.42, 7, h * 0.30);
+            }
+            // مثلث المعبد
+            ctx.fillStyle = '#c89634';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.04, h * 0.34);
+            ctx.lineTo(w * 0.15, h * 0.20);
+            ctx.lineTo(w * 0.26, h * 0.34);
+            ctx.closePath(); ctx.fill();
+
+            ctx.font = 'bold 11px Cairo, sans-serif';
+            ctx.fillStyle = '#faecc2';
+            ctx.textAlign = 'center';
+            ctx.fillText('حصن أفاميا', w * 0.15, h * 0.85);
+
+            // العدو المتقدم من اليمين
+            const wave = l2SiegeWaves[l2State.waveIdx];
+            if (!l2State.waveLocked && l2State.enemyX > 0.45) {
+                l2State.enemyX -= 0.0005;
+            }
+            const ex = l2State.enemyX * w;
+            const ey = h * 0.62 + Math.sin(tick * 3) * 3;
+            ctx.font = `${w < 430 ? 32 : 40}px sans-serif`;
+            ctx.fillText(wave.enemyIcon, ex, ey);
+            ctx.font = `800 ${w < 430 ? 10 : 12}px Cairo, sans-serif`;
+            ctx.fillStyle = '#fda4af';
+            ctx.fillText(wave.enemy, ex, ey + 28);
+
+            // مقذوف مضيء عند الإجابة الصحيحة أو الخاطئة
+            if (l2State.projectile) {
+                const pr = l2State.projectile;
+                pr.t += 0.07;
+                const px = pr.fromX * w + (pr.toX - pr.fromX) * w * pr.t;
+                const py = h * 0.48 - Math.sin(pr.t * Math.PI) * 55;
+                ctx.beginPath();
+                ctx.arc(px, py, 9, 0, Math.PI * 2);
+                ctx.fillStyle = pr.good ? '#facc15' : '#f43f5e';
+                ctx.fill();
+                if (pr.t >= 1) l2State.projectile = null;
+            }
+
+            registerLoop(requestAnimationFrame(draw));
+        }
+        draw();
+    }
+
+    function l2AnswerSiege(idx) {
+        if (l2State.waveLocked) return;
+        const wave = l2SiegeWaves[l2State.waveIdx];
+        const fb = document.getElementById('l2-siege-fb');
+        const btn = document.getElementById(`l2-wopt-${idx}`);
+
+        if (idx === wave.ans) {
+            l2State.waveLocked = true;
+            playSFX('cannon');
+            l2State.projectile = { fromX: 0.24, toX: l2State.enemyX, t: 0, good: true };
+            addXP(25, '+25 XP صدّ الموجة!');
+            btn.className = 'text-right p-3.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/80 font-bold text-xs sm:text-sm text-emerald-100 flex items-center gap-2.5 min-h-[52px]';
+            fb.className = 'mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm bg-emerald-950/90 border border-emerald-500/50 text-emerald-100 animate-pop';
+            fb.innerHTML = `
+                <div class="font-extrabold text-gold-300 mb-1"><i class="fa-solid fa-fire ml-1"></i> ضربة استراتيجية موفقة!</div>
+                <p class="leading-relaxed mb-3">${wave.explain}</p>
+                <button onclick="l2NextWave()" class="btn-gold-3d font-black text-xs px-5 py-2 rounded-xl">
+                    ${l2State.waveIdx + 1 < l2SiegeWaves.length ? 'الموجة التالية ←' : 'حسم المعركة وعرض النتيجة 🏆'}
+                </button>
+            `;
+        } else {
+            playSFX('wrong');
+            l2State.errors++;
+            l2State.fortressHP = Math.max(20, l2State.fortressHP - 15);
+            l2State.projectile = { fromX: l2State.enemyX, toX: 0.20, t: 0, good: false };
+            document.getElementById('l2-hp-val').textContent = l2State.fortressHP + '%';
+            btn.classList.add('animate-shake', 'border-rose-500', 'bg-rose-950/70');
+            setTimeout(() => btn.classList.remove('animate-shake'), 400);
+            fb.className = 'mt-3.5 rounded-xl p-3 text-xs bg-rose-950/90 border border-rose-500/50 text-rose-200 font-bold';
+            fb.innerHTML = `<i class="fa-solid fa-shield-crack ml-1"></i> أصابت الضربة السور! أعد التفكير واختر القرار التاريخي الأدق.`;
+        }
+    }
+
+    function l2NextWave() {
+        l2State.waveLocked = false;
+        l2State.enemyX = 0.88;
+        if (l2State.waveIdx + 1 < l2SiegeWaves.length) {
+            l2State.waveIdx++;
+            renderL2();
+        } else {
+            finishLesson('lesson2', l2State.errors, 'أبدعت! شيّدت شبكة التترابوليس وسلوقية على دجلة ونجحت في إدارة أزمات الدولة السلوقية ومعاهدة أفاميا.');
+        }
+    }
+
+    /* =========================================================================
+       5. ساحة الدرس الثالث:
+          - الساحة 1: ميدان النسر الروماني (ساحة أكشن حية لفرز المخطوطات الهابطة)
+          - الساحة 2: تشييد أكروبول برجامون ثلاثي الطوابق (مشهد معماري ينهض أمام عينيك!)
+          - الساحة 3: وصية أتالوس الثالث والحروب المقدونية
+       ========================================================================= */
+    const l3Cards = [
+        { text: 'معركة كينوسكيفالاي (197 ق.م) ضد فيليب الخامس', kingdom: 'macedonia', note: 'أثبتت تفوق الفيالق الرومانية المرنة على الكتائب المقدونية.' },
+        { text: 'تطوير صناعة البرشمان الجلدي لتعويض نقص البردي', kingdom: 'pergamon', note: 'اشتُق اسم البرشمان العالمي من مدينة برجامون.' },
+        { text: 'معركة بيدنا (168 ق.م) وهزيمة الملك بيرسيوس', kingdom: 'macedonia', note: 'ألغت روما بعدها النظام الملكي الأنتيجوني في مقدونيا.' },
+        { text: 'العالم الرواقي كراتيس المالي وأول كرة أرضية', kingdom: 'pergamon', note: 'أدار مكتبة برجامون وأسس مدرستها النحوية.' },
+        { text: 'وصية أتالوس الثالث (133 ق.م) لروما دون قتال', kingdom: 'pergamon', note: 'آلت برجامون لروما وتأسست مقاطعة آسيا عام 129 ق.م.' },
+        { text: 'انتفاضة أندريسكوس وتحول البلاد لولاية (148 ق.م)', kingdom: 'macedonia', note: 'خاتمة الحروب المقدونية الأربع ضد روما.' },
+        { text: 'مجمع «الأسكليبيون» الطبي للعلاج بالمياه والموسيقى', kingdom: 'pergamon', note: 'أحد أعظم المراكز العلاجية في العالم القديم.' },
+        { text: 'حرب خريمونيديس (267-261 ق.م) على بحر إيجة', kingdom: 'macedonia', note: 'خاضها أنتيجونوس الثاني جوناتاس ضد البطالمة والمدن اليونانية.' }
+    ];
+
+    const l3Tiers = [
+        { id: 'upper', label: 'المدينة العليا (الأكروبول)', content: 'المعابد والقصور ومكتبة برجامون والمذبح العظيم' },
+        { id: 'middle', label: 'المدينة الوسطى', content: 'المدارس الرياضية (الجمنازيوم) لإعداد الشباب' },
+        { id: 'lower', label: 'المدينة السفلى', content: 'الأسواق والمراكز التجارية والحركة الاقتصادية' }
+    ];
+
+    const l3Quizzes = [
+        {
+            q: 'لماذا اتبع ملوك برجامون (الأتاليون) سياسة التحالف الوثيق مع روما بخلاف مقدونيا؟',
+            options: ['لأن برجامون لم تمتلك حصوناً', 'لأنها كانت قوة متوسطة محاطة بخصمين كبيرين (السلوقيين ومقدونيا) فحمت استقلالها وتوسعت بالتحالف مع روما', 'بسبب هزيمتها في معركة بيدنا', 'للسيطرة على مصر البطلمية'],
+            ans: 1,
+            explain: 'كافأت روما يومينس الثاني بأراضٍ واسعة في آسيا الصغرى بعد معاهدة أفاميا بفضل هذا التحالف.'
+        },
+        {
+            q: 'عن أي ملك انشق القائد فيليتايروس عام 282 ق.م مؤسساً الأسرة الأتالية في برجامون؟',
+            options: ['سلوقس الأول', 'ليسيماخوس', 'كاسندر', 'بطلميوس الأول'],
+            ans: 1,
+            explain: 'انشق فيليتايروس (حارس قلعة وخزانة برجامون) عن ليسيماخوس عام 282 ق.م متحالفاً مع سلوقس الأول.'
+        },
+        {
+            q: 'ما الشعار الذي رفعه أريستونيكوس (يومينس الثالث) خلال ثورته ضد روما (133 - 129 ق.م)؟',
+            options: ['مواطني الشمس (الهيليوبوليتس)', 'التترابوليس المتحدة', 'أبناء الفالانكس', 'دولة الأرجيديين'],
+            ans: 0,
+            explain: 'استقطب الفلاحين والعبيد بشعار «مواطني الشمس» قبل أسره وتأسيس مقاطعة آسيا الرومانية عام 129 ق.م.'
+        }
+    ];
+
+    let l3State = {};
+    function initLesson3() {
+        stopArenaLoops();
+        l3State = {
+            stage: 1,
+            errors: 0,
+            cards: [...l3Cards].sort(() => Math.random() - 0.5),
+            idx: 0,
+            streak: 0,
+            scrollY: 0.16,
+            beam: null,
+            lastNote: '',
+            // ساحة 2 (تشييد الأكروبول)
+            selectedBlueprint: null,
+            builtTiers: [],
+            // ساحة 3
+            quizIndex: 0,
+            quizLocked: false
+        };
+        renderL3();
+    }
+
+    function renderL3() {
+        stopArenaLoops();
+        document.getElementById('l3-stage-pill').textContent = `الساحة ${l3State.stage} من 3`;
+        [1, 2, 3].forEach(n => {
+            document.getElementById(`l3-step-${n}`).className = n <= l3State.stage
+                ? 'h-2 rounded-full bg-amber-500 transition-all'
+                : 'h-2 rounded-full bg-obsidian-700 transition-all';
+        });
+
+        const box = document.getElementById('l3-container');
+
+        if (l3State.stage === 1) {
+            const card = l3State.cards[l3State.idx];
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-amber-200 bg-amber-950 px-2.5 py-0.5 rounded-full">الساحة 1 • ميدان النسر الروماني</span>
+                        <h3 class="font-serif text-lg sm:text-2xl font-bold text-white mt-1">وجّه المخطوطة المتوهجة إلى المملكة الصحيحة (${l3State.idx + 1}/${l3State.cards.length})</h3>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-black">
+                        ${l3State.streak >= 2 ? `<span class="bg-amber-500 text-obsidian-950 px-3 py-1 rounded-full animate-pop">🔥 سلسلة ×${l3State.streak}</span>` : ''}
+                    </div>
+                </div>
+
+                <!-- ساحة الكانفس المتحركة -->
+                <div class="arena-canvas-wrap mb-4">
+                    <canvas id="l3-arena-canvas"></canvas>
+                </div>
+
+                <!-- أزرار التحكم السريعة (للهاتف واللابتوب) -->
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <button onclick="l3DirectScroll('macedonia')" class="btn-crimson-3d p-3.5 sm:p-4 rounded-2xl text-center flex flex-col items-center gap-1 min-h-[78px] justify-center">
+                        <span class="text-xl sm:text-2xl">🛡️</span>
+                        <span class="font-black text-xs sm:text-base">مقدونيا الأنتيجونية</span>
+                        <span class="text-[10px] sm:text-xs text-stone-200/80">المواجهة العسكرية</span>
+                    </button>
+                    <button onclick="l3DirectScroll('pergamon')" class="btn-gold-3d p-3.5 sm:p-4 rounded-2xl text-center flex flex-col items-center gap-1 min-h-[78px] justify-center">
+                        <span class="text-xl sm:text-2xl">📜</span>
+                        <span class="font-black text-xs sm:text-base">برجامون الأتالية</span>
+                        <span class="text-[10px] sm:text-xs text-obsidian-950/80">التحالف والعلم</span>
+                    </button>
+                </div>
+
+                ${l3State.lastNote ? `
+                    <div class="bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm rounded-xl p-3 flex items-center gap-2 animate-pop">
+                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                        <span>${l3State.lastNote}</span>
+                    </div>
+                ` : ''}
+            `;
+            startL3ArenaCanvas();
+        } else if (l3State.stage === 2) {
+            const shuffled = l3State.tierOrder || (l3State.tierOrder = [...l3Tiers].sort(() => Math.random() - 0.5));
+            const hasUpper = l3State.builtTiers.includes('upper');
+            const hasMiddle = l3State.builtTiers.includes('middle');
+            const hasLower = l3State.builtTiers.includes('lower');
+
+            box.innerHTML = `
+                <div class="mb-4">
+                    <span class="text-[11px] font-extrabold text-amber-200 bg-amber-950 px-2.5 py-0.5 rounded-full">الساحة 2 • المعماري الملكي</span>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-white mt-1">شيّد جبل وأكروبول برجامون ثلاثي الطوابق (${l3State.builtTiers.length}/3)</h3>
+                    <p class="text-xs sm:text-sm text-stone-300 mt-0.5">اختر مخطط المباني من الأسفل ثم اضغط على الطابق الجبلي الصحيح لتشاهد برجامون تنهض أمامك!</p>
+                </div>
+
+                <!-- مشهد جبل برجامون التفاعلي (SVG سينمائي ينهض بالبناء) -->
+                <div class="rounded-2xl overflow-hidden border-2 border-gold-500/45 shadow-2xl mb-5 bg-obsidian-950">
+                    <svg viewBox="0 0 640 300" class="w-full h-auto block select-none">
+                        <defs>
+                            <linearGradient id="pergSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#170f23"/>
+                                <stop offset="55%" stop-color="#5a1c32"/>
+                                <stop offset="100%" stop-color="#d48a42"/>
+                            </linearGradient>
+                            <linearGradient id="mtnGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#5c4636"/>
+                                <stop offset="100%" stop-color="#291d16"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- السماء والشمس -->
+                        <rect width="640" height="255" fill="url(#pergSky)"/>
+                        <circle cx="545" cy="70" r="34" fill="#fde68a" opacity="0.28"/>
+                        <circle cx="545" cy="70" r="22" fill="#fef08a" opacity="0.55"/>
+
+                        <!-- بحر إيجة بالأسفل -->
+                        <rect y="255" width="640" height="45" fill="#0d3b4d"/>
+                        <path d="M0,268 Q160,260 320,268 T640,268" stroke="#7dd3fc" stroke-width="2" fill="none" opacity="0.35"/>
+
+                        <!-- جسم الجبل المدرج -->
+                        <path d="M40,260 L130,185 L180,120 L235,68 L405,68 L460,120 L515,185 L605,260 Z" fill="url(#mtnGrad)" stroke="#c89634" stroke-width="2"/>
+
+                        <!-- الطابق 1: المدينة العليا (الأكروبول) -->
+                        <g onclick="l3BuildTier('upper')" style="cursor:pointer;">
+                            <rect x="215" y="42" width="210" height="58" rx="10"
+                                fill="${hasUpper ? 'rgba(6, 78, 59, 0.35)' : 'rgba(20, 15, 26, 0.65)'}"
+                                stroke="${hasUpper ? '#34d399' : '#f0d386'}" stroke-width="2" stroke-dasharray="${hasUpper ? 'none' : '6,4'}"/>
+                            ${hasUpper ? `
+                                <g class="rise-build">
+                                    <!-- معبد ومكتبة برجامون -->
+                                    <polygon points="245,56 320,30 395,56" fill="#e2b857" stroke="#fef3c7" stroke-width="1.5"/>
+                                    <rect x="252" y="56" width="136" height="36" fill="#f5e6c8"/>
+                                    <rect x="264" y="58" width="9" height="34" fill="#b48a4e"/>
+                                    <rect x="288" y="58" width="9" height="34" fill="#b48a4e"/>
+                                    <rect x="315" y="58" width="9" height="34" fill="#b48a4e"/>
+                                    <rect x="342" y="58" width="9" height="34" fill="#b48a4e"/>
+                                    <rect x="366" y="58" width="9" height="34" fill="#b48a4e"/>
+                                    <text x="320" y="24" fill="#a7f3d0" font-size="11" font-weight="800" text-anchor="middle" font-family="Cairo">✓ الأكروبول: المعابد والمكتبة والمذبح العظيم</text>
+                                </g>
+                            ` : `
+                                <text x="320" y="68" fill="#faecc2" font-size="13" font-weight="800" text-anchor="middle" font-family="Cairo">1. المدينة العليا (الأكروبول)</text>
+                                <text x="320" y="86" fill="#d6d3d1" font-size="10.5" text-anchor="middle" font-family="Cairo">اضغط هنا لتشييد هذا الطابق</text>
+                            `}
+                        </g>
+
+                        <!-- الطابق 2: المدينة الوسطى -->
+                        <g onclick="l3BuildTier('middle')" style="cursor:pointer;">
+                            <rect x="165" y="118" width="310" height="58" rx="10"
+                                fill="${hasMiddle ? 'rgba(6, 78, 59, 0.35)' : 'rgba(20, 15, 26, 0.65)'}"
+                                stroke="${hasMiddle ? '#34d399' : '#f0d386'}" stroke-width="2" stroke-dasharray="${hasMiddle ? 'none' : '6,4'}"/>
+                            ${hasMiddle ? `
+                                <g class="rise-build">
+                                    <!-- مدرجات الجمنازيوم -->
+                                    <path d="M195,168 Q320,126 445,168" fill="none" stroke="#f0d386" stroke-width="5"/>
+                                    <path d="M215,168 Q320,138 425,168" fill="none" stroke="#d6c29f" stroke-width="4"/>
+                                    <rect x="265" y="146" width="110" height="22" rx="4" fill="#e7d3ad"/>
+                                    <text x="320" y="138" fill="#a7f3d0" font-size="11" font-weight="800" text-anchor="middle" font-family="Cairo">✓ المدينة الوسطى: المدارس الرياضية (الجمنازيوم)</text>
+                                </g>
+                            ` : `
+                                <text x="320" y="144" fill="#faecc2" font-size="13" font-weight="800" text-anchor="middle" font-family="Cairo">2. المدينة الوسطى</text>
+                                <text x="320" y="162" fill="#d6d3d1" font-size="10.5" text-anchor="middle" font-family="Cairo">اضغط هنا لتشييد هذا الطابق</text>
+                            `}
+                        </g>
+
+                        <!-- الطابق 3: المدينة السفلى -->
+                        <g onclick="l3BuildTier('lower')" style="cursor:pointer;">
+                            <rect x="110" y="192" width="420" height="58" rx="10"
+                                fill="${hasLower ? 'rgba(6, 78, 59, 0.35)' : 'rgba(20, 15, 26, 0.65)'}"
+                                stroke="${hasLower ? '#34d399' : '#f0d386'}" stroke-width="2" stroke-dasharray="${hasLower ? 'none' : '6,4'}"/>
+                            ${hasLower ? `
+                                <g class="rise-build">
+                                    <!-- أروقة الأسواق -->
+                                    <rect x="145" y="216" width="350" height="26" rx="4" fill="#d9c39e"/>
+                                    <rect x="160" y="220" width="55" height="22" fill="#7b1a2f"/>
+                                    <rect x="235" y="220" width="55" height="22" fill="#13495a"/>
+                                    <rect x="350" y="220" width="55" height="22" fill="#7b1a2f"/>
+                                    <rect x="425" y="220" width="55" height="22" fill="#13495a"/>
+                                    <text x="320" y="210" fill="#a7f3d0" font-size="11" font-weight="800" text-anchor="middle" font-family="Cairo">✓ المدينة السفلى: الأسواق والتجارة</text>
+                                </g>
+                            ` : `
+                                <text x="320" y="218" fill="#faecc2" font-size="13" font-weight="800" text-anchor="middle" font-family="Cairo">3. المدينة السفلى</text>
+                                <text x="320" y="236" fill="#d6d3d1" font-size="10.5" text-anchor="middle" font-family="Cairo">اضغط هنا لتشييد هذا الطابق</text>
+                            `}
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- بطاقات المخططات المعمارية -->
+                <div class="grid sm:grid-cols-3 gap-3">
+                    ${shuffled.map(t => {
+                        const done = l3State.builtTiers.includes(t.id);
+                        if (done) return '';
+                        const active = l3State.selectedBlueprint === t.id;
+                        return `
+                            <button onclick="l3SelectBlueprint('${t.id}')"
+                                class="p-3.5 rounded-2xl border-2 text-right font-bold text-xs sm:text-sm transition min-h-[70px]
+                                ${active ? 'bg-gradient-to-b from-gold-400 to-gold-600 text-obsidian-950 border-gold-200 shadow-lg scale-[1.02]' :
+                                  'bg-obsidian-800 border-gold-500/35 hover:border-gold-300 text-white'}">
+                                <i class="fa-solid fa-drafting-compass ml-1 ${active ? 'text-obsidian-950' : 'text-gold-400'}"></i>
+                                ${t.content}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        } else {
+            renderQuizStage(box, l3Quizzes, l3State, 'l3', () =>
+                finishLesson('lesson3', l3State.errors, 'مذهل! ميّزت بسرعة بين مساري مقدونيا وبرجامون أمام روما، وشيّدت أكروبول برجامون العلمي والعمراني!')
+            );
+        }
+    }
+
+    // كانفس ميدان النسر الروماني الحي (الساحة 1 - الدرس 3)
+    function startL3ArenaCanvas() {
+        const canvas = document.getElementById('l3-arena-canvas');
+        if (!canvas) return;
+        let { ctx, w, h } = setupHiDPICanvas(canvas, 18 / 9, 220, 290);
+        let tick = 0;
+
+        // دعم النقر المباشر على اليمين أو اليسار داخل الكانفس أيضاً!
+        canvas.addEventListener('pointerdown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            if (px < w * 0.45) l3DirectScroll('pergamon');
+            else if (px > w * 0.55) l3DirectScroll('macedonia');
+        });
+
+        function draw() {
+            tick += 0.05;
+            ctx.clearRect(0, 0, w, h);
+
+            // خلفية ساحة الكولوسيوم / الميدان
+            const bg = ctx.createRadialGradient(w / 2, h * 0.25, 20, w / 2, h * 0.5, w * 0.7);
+            bg.addColorStop(0, '#3a1a28');
+            bg.addColorStop(1, '#100b15');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            // النسر الروماني في الأعلى
+            ctx.font = '24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🦅', w / 2, 28);
+            ctx.font = '800 10px Cairo, sans-serif';
+            ctx.fillStyle = '#f0d386';
+            ctx.fillText('تحدي التوسع الروماني (اضغط يميناً لمقدونيا أو يساراً لبرجامون)', w / 2, 46);
+
+            // قلعة برجامون يساراً ومقدونيا يميناً
+            // يسار: برجامون
+            ctx.fillStyle = 'rgba(200, 150, 52, 0.22)';
+            roundRect(ctx, 12, h - 78, w * 0.25, 64, 12);
+            ctx.fill();
+            ctx.strokeStyle = '#e2b857';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.font = '20px sans-serif';
+            ctx.fillText('🏛️', 12 + w * 0.125, h - 52);
+            ctx.font = `800 ${w < 430 ? 10 : 12}px Cairo, sans-serif`;
+            ctx.fillStyle = '#faecc2';
+            ctx.fillText('برجامون', 12 + w * 0.125, h - 26);
+
+            // يمين: مقدونيا
+            ctx.fillStyle = 'rgba(158, 38, 63, 0.30)';
+            roundRect(ctx, w - w * 0.25 - 12, h - 78, w * 0.25, 64, 12);
+            ctx.fill();
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.font = '20px sans-serif';
+            ctx.fillText('⚔️', w - 12 - w * 0.125, h - 52);
+            ctx.font = `800 ${w < 430 ? 10 : 12}px Cairo, sans-serif`;
+            ctx.fillStyle = '#fecdd3';
+            ctx.fillText('مقدونيا', w - 12 - w * 0.125, h - 26);
+
+            // المخطوطة المتوهجة في المنتصف تطفو بهدوء
+            const card = l3State.cards[l3State.idx];
+            if (card) {
+                const floatY = h * 0.48 + Math.sin(tick * 2) * 6;
+                const boxW = Math.min(w * 0.78, 430);
+                const boxH = 74;
+                ctx.fillStyle = 'rgba(253, 246, 227, 0.96)';
+                roundRect(ctx, (w - boxW) / 2, floatY - boxH / 2, boxW, boxH, 14);
+                ctx.fill();
+                ctx.strokeStyle = '#c89634';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                ctx.fillStyle = '#3c0a16';
+                ctx.font = `800 ${w < 440 ? 12 : 14}px Cairo, sans-serif`;
+                wrapCanvasText(ctx, `«${card.text}»`, w / 2, floatY - 4, boxW - 26, 20);
+            }
+
+            // شعاع طاقة عند التوجيه الصحيح
+            if (l3State.beam) {
+                const b = l3State.beam;
+                b.life -= 0.06;
+                ctx.strokeStyle = b.color;
+                ctx.lineWidth = 5 * b.life;
+                ctx.beginPath();
+                ctx.moveTo(w / 2, h * 0.48);
+                ctx.lineTo(b.toX * w, h - 46);
+                ctx.stroke();
+                if (b.life <= 0) l3State.beam = null;
+            }
+
+            registerLoop(requestAnimationFrame(draw));
+        }
+        draw();
+    }
+
+    function l3DirectScroll(choice) {
+        const card = l3State.cards[l3State.idx];
+        if (!card) return;
+        if (choice === card.kingdom) {
+            playSFX('correct');
+            l3State.streak++;
+            l3State.lastNote = card.note;
+            l3State.beam = { toX: choice === 'macedonia' ? 0.85 : 0.15, color: choice === 'macedonia' ? '#fb7185' : '#facc15', life: 1 };
+            addXP(15 + (l3State.streak >= 3 ? 5 : 0), l3State.streak >= 3 ? `+20 XP سلسلة ×${l3State.streak}!` : '+15 XP');
+            setTimeout(() => {
+                if (l3State.idx + 1 >= l3State.cards.length) {
+                    l3State.stage = 2;
+                    renderL3();
+                } else {
+                    l3State.idx++;
+                    renderL3();
+                }
+            }, 340);
+        } else {
+            playSFX('wrong');
+            l3State.errors++;
+            l3State.streak = 0;
+            const wrap = document.querySelector('#view-lesson3 .arena-canvas-wrap');
+            if (wrap) {
+                wrap.classList.add('animate-shake');
+                setTimeout(() => wrap.classList.remove('animate-shake'), 380);
+            }
+            showToast('اتجاه خاطئ! تذكّر: مقدونيا حاربت روما، وبرجامون تحالفت معها وازدهرت علمياً.', 'error');
+        }
+    }
+
+    function l3SelectBlueprint(id) {
+        playSFX('click');
+        l3State.selectedBlueprint = id;
+        renderL3();
+    }
+
+    function l3BuildTier(tierId) {
+        if (l3State.builtTiers.includes(tierId)) return;
+        if (!l3State.selectedBlueprint) {
+            showToast('اختر أحد المخططات المعمارية من البطاقات بالأسفل أولاً!', 'info');
+            return;
+        }
+        if (l3State.selectedBlueprint === tierId) {
+            playSFX('cannon');
+            l3State.builtTiers.push(tierId);
+            l3State.selectedBlueprint = null;
+            addXP(25, '+25 XP تم التشييد!');
+            if (l3State.builtTiers.length === l3Tiers.length) {
+                setTimeout(() => { l3State.stage = 3; renderL3(); }, 1000);
+            } else {
+                renderL3();
+            }
+        } else {
+            playSFX('wrong');
+            l3State.errors++;
+            showToast('هذا المرفق ينتمي لطابق آخر في التدرج الجبلي لبرجامون!', 'error');
+        }
+    }
+
+    /* =========================================================================
+       6. ساحة التقويم الشامل: رادار الخريطة الصماء (ص 18) + شهادة المؤرخ PNG
+       ========================================================================= */
+    const finalPins = [
+        { num: 1, x: 0.16, y: 0.34, clue: '(1) مملكة أوروبية خاضت أربع حروب ضد روما:', answer: 'مقدونيا الأنتيجونية' },
+        { num: 2, x: 0.33, y: 0.40, clue: '(2) عاصمة ثقافية بالأناضول اشتهرت بمكتبتها والبرشمان:', answer: 'برجامون' },
+        { num: 3, x: 0.54, y: 0.44, clue: '(3) عاصمة السلوقيين الرئيسية في بلاد الشام:', answer: 'أنطاكية على العاصي' },
+        { num: 4, x: 0.53, y: 0.72, clue: '(4) إقليم متنازع عليه بين السلوقيين والبطالمة:', answer: 'سورية الجوفاء' },
+        { num: 5, x: 0.84, y: 0.68, clue: '(5) العاصمة الشرقية للدولة السلوقية على دجلة:', answer: 'سلوقية على دجلة' }
+    ];
+
+    const finalQuizzes = [
+        {
+            q: 'كيف انعكس احتكار مصر البطلمية لتصدير ورق البردي على مملكة برجامون؟',
+            options: ['توقفت مكتبة برجامون عن النسخ', 'دفع نقص البردي برجامون للابتكار وتطوير صناعة الرق الجلدي (البرشمان)', 'أعلنت برجامون الحرب على الإسكندرية', 'اعتمدت برجامون الألواح الطينية'],
+            ans: 1,
+            explain: 'مثّل نقص البردي دافعاً للابتكار البديل، فابتكرت برجامون «البرشمان» لحفظ التراث الإنساني.'
+        },
+        {
+            q: 'في أي معركة انتصر بطلميوس الرابع بمشاركة جنود مصريين على أنطيوخس الثالث عام 217 ق.م؟',
+            options: ['معركة بانيوم', 'معركة رفح', 'معركة ماغنيسيا', 'معركة سلاميس'],
+            ans: 1,
+            explain: 'انتصر بطلميوس الرابع في رفح (217 ق.م) قبل أن يستعيد أنطيوخس الثالث سورية الجوفاء في بانيوم (198 ق.م).'
+        },
+        {
+            q: 'أي الممالك الهللينستية التالية تحولت إلى ولاية رومانية أولاً بالترتيب الزمني؟',
+            options: ['الدولة السلوقية (63 ق.م)', 'مملكة برجامون / مقاطعة آسيا (129 ق.م)', 'مملكة مقدونيا الأنتيجونية (148 ق.م)', 'مصر البطلمية (30 ق.م)'],
+            ans: 2,
+            explain: 'سقطت مقدونيا أولاً (148 ق.م)، ثم مقاطعة آسيا ببرجامون (129 ق.م)، ثم الشام السلوقية (63 ق.م).'
+        }
+    ];
+
+    let lfState = {};
+    function initFinalGame() {
+        stopArenaLoops();
+        lfState = {
+            stage: 1,
+            errors: 0,
+            selectedPin: 1,
+            solvedPins: [],
+            quizIndex: 0,
+            quizLocked: false
+        };
+        renderFinal();
+    }
+
+    function renderFinal() {
+        stopArenaLoops();
+        document.getElementById('lf-stage-pill').textContent = `الساحة ${lfState.stage} من 2`;
+        document.getElementById('lf-step-1').className = 'h-2 rounded-full bg-gold-400 transition-all';
+        document.getElementById('lf-step-2').className = lfState.stage >= 2
+            ? 'h-2 rounded-full bg-gold-400 transition-all'
+            : 'h-2 rounded-full bg-obsidian-700 transition-all';
+
+        const box = document.getElementById('lf-container');
+
+        if (lfState.stage === 1) {
+            const active = finalPins.find(p => p.num === lfState.selectedPin);
+            box.innerHTML = `
+                <div class="mb-4">
+                    <span class="text-[11px] font-extrabold text-gold-200 bg-crimson-900 px-2.5 py-0.5 rounded-full">تطبيق ص 18 • رادار الخريطة الصماء</span>
+                    <h3 class="font-serif text-lg sm:text-2xl font-bold text-white mt-1">اكشف مدلول الأرقام (1 - 5) لتربط الممالك بمصر البطلمية</h3>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-7 arena-canvas-wrap">
+                        <canvas id="lf-radar-canvas"></canvas>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-obsidian-950/80 border border-gold-500/40 rounded-2xl p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-gold-400 text-obsidian-950 text-xs font-black px-3 py-1 rounded-lg">إشارة الرادار رقم (${active.num})</span>
+                            <span class="text-xs font-bold text-stone-400">${lfState.solvedPins.length} / 5 مكتشف</span>
+                        </div>
+                        <p class="font-extrabold text-sm sm:text-base text-gold-200">${active.clue}</p>
+                        <div class="space-y-2">
+                            ${finalPins.map(p => {
+                                const used = lfState.solvedPins.includes(p.num);
+                                return `
+                                    <button onclick="lfAnswerPin('${p.answer}')" ${used ? 'disabled' : ''}
+                                        class="w-full text-right p-3 rounded-xl border-2 text-xs sm:text-sm font-bold transition min-h-[46px]
+                                        ${used ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300 opacity-60' :
+                                          'bg-obsidian-800 border-white/10 hover:border-gold-400 text-white'}">
+                                        ${p.answer} ${used ? '✓' : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            startFinalRadarCanvas();
+        } else {
+            renderQuizStage(box, finalQuizzes, lfState, 'lf', () =>
+                finishLesson('final', lfState.errors, 'مبارك! أتممت رادار الخريطة الصماء وتكامل الممالك مع مصر البطلمية — استلم شهادتك الرسمية الآن!', true)
+            );
+        }
+    }
+
+    function startFinalRadarCanvas() {
+        const canvas = document.getElementById('lf-radar-canvas');
+        if (!canvas) return;
+        let { ctx, w, h } = setupHiDPICanvas(canvas, 16 / 10, 250, 350);
+        let tick = 0;
+
+        canvas.addEventListener('pointerdown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            for (const pin of finalPins) {
+                if (Math.hypot(px - pin.x * w, py - pin.y * h) <= 28 && !lfState.solvedPins.includes(pin.num)) {
+                    playSFX('click');
+                    lfState.selectedPin = pin.num;
+                    renderFinal();
+                    return;
+                }
+            }
+        });
+
+        function draw() {
+            tick += 0.04;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = '#17121f';
+            ctx.fillRect(0, 0, w, h);
+
+            // البحر المتوسط وبحر إيجة
+            ctx.fillStyle = '#0c3040';
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.45);
+            ctx.quadraticCurveTo(w * 0.25, h * 0.55, w * 0.46, h * 0.58);
+            ctx.lineTo(w * 0.44, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+            // دجلة والفرات
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(w * 0.66, h * 0.14); ctx.lineTo(w * 0.80, h * 0.94); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(w * 0.74, h * 0.14); ctx.lineTo(w * 0.89, h * 0.94); ctx.stroke();
+
+            // نقطة مصر البطلمية (مركز الربط المنهجي)
+            const egyptX = w * 0.34, egyptY = h * 0.88;
+            ctx.fillStyle = '#0284c7';
+            roundRect(ctx, egyptX - 48, egyptY - 12, 96, 22, 8);
+            ctx.fill();
+            ctx.font = '800 10px Cairo, sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🇪🇬 مصر البطلمية', egyptX, egyptY - 1);
+
+            // خطوط الربط الذهبية للمواقع المكتشفة
+            lfState.solvedPins.forEach(num => {
+                const pin = finalPins.find(p => p.num === num);
+                ctx.strokeStyle = 'rgba(240, 211, 134, 0.45)';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 4]);
+                ctx.beginPath(); ctx.moveTo(egyptX, egyptY - 12); ctx.lineTo(pin.x * w, pin.y * h); ctx.stroke();
+                ctx.setLineDash([]);
+            });
+
+            // نقاط الأرقام 1 - 5 مع موجات رادار
+            finalPins.forEach(pin => {
+                const cx = pin.x * w, cy = pin.y * h;
+                const solved = lfState.solvedPins.includes(pin.num);
+                const selected = lfState.selectedPin === pin.num;
+
+                if (selected && !solved) {
+                    const ringR = 18 + ((tick * 18) % 24);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(240, 211, 134, ${1 - (ringR - 18) / 24})`;
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+                ctx.fillStyle = solved ? '#059669' : (selected ? '#e2b857' : '#7b1a2f');
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+
+                ctx.font = '900 13px Cairo, sans-serif';
+                ctx.fillStyle = (selected && !solved) ? '#1f1108' : '#ffffff';
+                ctx.fillText(String(pin.num), cx, cy + 1);
+
+                if (solved) {
+                    ctx.font = `800 ${w < 420 ? 9 : 10.5}px Cairo, sans-serif`;
+                    const tw = ctx.measureText(pin.answer).width + 12;
+                    ctx.fillStyle = 'rgba(6, 78, 59, 0.92)';
+                    roundRect(ctx, cx - tw / 2, cy - 34, tw, 18, 5);
+                    ctx.fill();
+                    ctx.fillStyle = '#d1fae5';
+                    ctx.fillText(pin.answer, cx, cy - 25);
+                }
+            });
+
+            registerLoop(requestAnimationFrame(draw));
+        }
+        draw();
+    }
+
+    function lfAnswerPin(ans) {
+        const active = finalPins.find(p => p.num === lfState.selectedPin);
+        if (ans === active.answer) {
+            playSFX('correct');
+            lfState.solvedPins.push(active.num);
+            addXP(25, `+25 XP كشف رقم ${active.num}!`);
+            if (lfState.solvedPins.length === finalPins.length) {
+                setTimeout(() => { lfState.stage = 2; renderFinal(); }, 750);
+            } else {
+                const next = finalPins.find(p => !lfState.solvedPins.includes(p.num));
+                if (next) lfState.selectedPin = next.num;
+                renderFinal();
+            }
+        } else {
+            playSFX('wrong');
+            lfState.errors++;
+            showToast('راجع موقع الرقم على الخريطة الصماء وحاول مجدداً!', 'error');
+        }
+    }
+
+    /* =========================================================================
+       7. محرك الأسئلة التفاعلي + شاشة النصر + مولّد شهادة المؤرخ PNG
+       ========================================================================= */
+    function renderQuizStage(container, quizList, stateObj, prefix, onComplete) {
+        const qObj = quizList[stateObj.quizIndex];
+        container.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="bg-crimson-900 border border-gold-400/40 text-gold-200 text-xs font-extrabold px-3 py-1 rounded-full">المبارزة الختامية • أسئلة الاستنتاج</span>
+                <span class="text-xs font-extrabold text-gold-300 bg-obsidian-950 px-3 py-1 rounded-xl border border-white/10">سؤال ${stateObj.quizIndex + 1} من ${quizList.length}</span>
+            </div>
+
+            <div class="bg-obsidian-950/75 rounded-2xl border border-gold-500/35 p-4 sm:p-6 animate-pop">
+                <h3 class="text-sm sm:text-xl font-extrabold text-white leading-relaxed mb-4">${qObj.q}</h3>
+                <div class="space-y-2.5">
+                    ${qObj.options.map((opt, idx) => `
+                        <button id="${prefix}-opt-${idx}" onclick="handleQuizOption('${prefix}', ${idx})"
+                            class="w-full text-right p-3.5 sm:p-4 rounded-xl border-2 border-white/10 bg-obsidian-800 hover:border-gold-400 hover:bg-obsidian-700 font-bold text-xs sm:text-sm text-stone-100 transition flex items-center gap-3 min-h-[52px]">
+                            <span class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-300 flex items-center justify-center text-xs font-black shrink-0">${['أ','ب','ج','د'][idx]}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="${prefix}-feedback" class="hidden mt-4 rounded-xl p-4 text-xs sm:text-sm animate-pop"></div>
+            </div>
+        `;
+        window._quizHandlers = window._quizHandlers || {};
+        window._quizHandlers[prefix] = { quizList, stateObj, onComplete };
+    }
+
+    function handleQuizOption(prefix, pickedIdx) {
+        const ctx = window._quizHandlers[prefix];
+        if (!ctx || ctx.stateObj.quizLocked) return;
+        const qObj = ctx.quizList[ctx.stateObj.quizIndex];
+        const fb = document.getElementById(`${prefix}-feedback`);
+        const btn = document.getElementById(`${prefix}-opt-${pickedIdx}`);
+
+        if (pickedIdx === qObj.ans) {
+            ctx.stateObj.quizLocked = true;
+            playSFX('correct');
+            addXP(25);
+            btn.className = 'w-full text-right p-3.5 sm:p-4 rounded-xl border-2 border-emerald-400 bg-emerald-950/80 font-bold text-xs sm:text-sm text-emerald-100 flex items-center gap-3 min-h-[52px]';
+            fb.className = 'mt-4 rounded-xl p-4 text-xs sm:text-sm bg-emerald-950/90 border border-emerald-500/50 text-emerald-100 animate-pop';
+            fb.innerHTML = `
+                <div class="font-extrabold text-gold-300 mb-1"><i class="fa-solid fa-crown ml-1"></i> إجابة عبقرية! (+25 XP)</div>
+                <p class="leading-relaxed mb-3">${qObj.explain}</p>
+                <button onclick="nextQuizQuestion('${prefix}')" class="btn-gold-3d font-black text-xs sm:text-sm px-5 py-2 rounded-xl">
+                    ${ctx.stateObj.quizIndex + 1 < ctx.quizList.length ? 'السؤال التالي ←' : 'إعلان النصر وعرض النتيجة 🏆'}
+                </button>
+            `;
+        } else {
+            playSFX('wrong');
+            ctx.stateObj.errors++;
+            btn.classList.add('animate-shake', 'border-rose-500', 'bg-rose-950/70');
+            setTimeout(() => btn.classList.remove('animate-shake'), 400);
+            fb.className = 'mt-4 rounded-xl p-3 text-xs bg-rose-950/90 border border-rose-500/50 text-rose-200 font-bold';
+            fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation ml-1"></i> حاول مجدداً! استنتج الإجابة الأدق من أحداث الدرس.`;
+        }
+    }
+
+    function nextQuizQuestion(prefix) {
+        const ctx = window._quizHandlers[prefix];
+        ctx.stateObj.quizLocked = false;
+        if (ctx.stateObj.quizIndex + 1 < ctx.quizList.length) {
+            ctx.stateObj.quizIndex++;
+            if (prefix === 'l1') renderL1();
+            if (prefix === 'l2') renderL2();
+            if (prefix === 'l3') renderL3();
+            if (prefix === 'lf') renderFinal();
+        } else {
+            ctx.onComplete();
+        }
+    }
+
+    function finishLesson(lessonKey, errors, summaryMsg, showCert = false) {
+        stopArenaLoops();
+        playSFX('win');
+        const stars = errors <= 1 ? 3 : (errors <= 4 ? 2 : 1);
+        recordLessonCompletion(lessonKey, stars);
+        addXP(60, '+60 XP نصر عظيم!');
+
+        const containerMap = { lesson1: 'l1-container', lesson2: 'l2-container', lesson3: 'l3-container', final: 'lf-container' };
+        const nextMap = {
+            lesson1: { view: 'lesson2', label: 'ساحة الدرس الثاني ←' },
+            lesson2: { view: 'lesson3', label: 'ساحة الدرس الثالث ←' },
+            lesson3: { view: 'final', label: 'التحدي الشامل ←' },
+            final: { view: 'home', label: 'لوحة الساحات' }
+        };
+
+        const box = document.getElementById(containerMap[lessonKey]);
+        const next = nextMap[lessonKey];
+
+        box.innerHTML = `
+            <div class="text-center py-5 sm:py-8 max-w-xl mx-auto animate-pop">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold-300 via-gold-500 to-crimson-700 text-obsidian-950 flex items-center justify-center text-4xl mx-auto shadow-2xl border-2 border-gold-200 mb-3">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div class="text-3xl sm:text-4xl text-gold-400 tracking-widest mb-2">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">نصر تاريخي ساحق!</h3>
+                <p class="text-xs sm:text-base text-stone-300 leading-relaxed mb-5">${summaryMsg}</p>
+
+                <div class="inline-flex flex-wrap items-center justify-center gap-4 bg-obsidian-950 border border-gold-500/40 rounded-2xl px-5 py-3 mb-6 text-xs sm:text-sm font-bold">
+                    <span class="text-gold-300"><i class="fa-solid fa-coins ml-1"></i> +60 XP مكافأة</span>
+                    <span class="text-stone-600">|</span>
+                    <span class="text-stone-300">المحاولات الخاطئة: ${errors}</span>
+                </div>
+
+                ${showCert ? `
+                    <div class="bg-obsidian-950/90 border border-gold-400/50 rounded-2xl p-4 mb-6 text-right">
+                        <label class="block text-xs font-extrabold text-gold-300 mb-2">
+                            <i class="fa-solid fa-award ml-1"></i> اكتب اسمك لتحميل شهادة «المؤرخ الهللينستي» (PNG):
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="student-cert-name" type="text" placeholder="مثال: أحمد محمد علي"
+                                class="flex-1 rounded-xl bg-obsidian-800 border border-gold-500/40 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-300">
+                            <button onclick="downloadStudentCertificate()" class="btn-gold-3d font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap">
+                                <i class="fa-solid fa-download ml-1"></i> تحميل الشهادة
+                            </button>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="navigateTo('${next.view}')" class="btn-gold-3d font-black px-6 py-3 rounded-xl text-sm">
+                        ${next.label}
+                    </button>
+                    <button onclick="openQuickQR('${lessonKey}')" class="btn-crimson-3d font-bold px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-qrcode"></i> كود QR للدرس
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    function downloadStudentCertificate() {
+        const nameInput = document.getElementById('student-cert-name');
+        const studentName = (nameInput && nameInput.value.trim()) || 'الطالب المتميز';
+        const c = document.createElement('canvas');
+        c.width = 1000; c.height = 700;
+        const ctx = c.getContext('2d');
+
+        // خلفية شهادة ملكية
+        const bg = ctx.createLinearGradient(0, 0, 1000, 700);
+        bg.addColorStop(0, '#fdfbf7');
+        bg.addColorStop(1, '#f3e7ce');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1000, 700);
+
+        ctx.strokeStyle = '#5a1122';
+        ctx.lineWidth = 18;
+        ctx.strokeRect(24, 24, 952, 652);
+
+        ctx.strokeStyle = '#c89634';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(42, 42, 916, 616);
+
+        ctx.fillStyle = '#5a1122';
+        ctx.fillRect(42, 42, 916, 110);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f0d386';
+        ctx.font = 'bold 34px Amiri, Cairo, Arial';
+        ctx.fillText('شهادة تقدير وإنجاز — المؤرخ الهللينستي', 500, 108);
+
+        ctx.fillStyle = '#3c0a16';
+        ctx.font = 'bold 26px Cairo, Arial';
+        ctx.fillText('تشهد منصة وحدة «الممالك الهللينستية في الشرق الأدنى وحوض بحر إيجة» بأن:', 500, 230);
+
+        ctx.fillStyle = '#9e263f';
+        ctx.font = '900 46px Cairo, Arial';
+        ctx.fillText(studentName, 500, 320);
+
+        ctx.strokeStyle = '#c89634';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(260, 342); ctx.lineTo(740, 342); ctx.stroke();
+
+        ctx.fillStyle = '#2b1d19';
+        ctx.font = 'bold 24px Cairo, Arial';
+        ctx.fillText('قد أتمّ الساحات التفاعلية والتقويم الشامل بنجاح وتميز', 500, 410);
+
+        ctx.fillStyle = '#13495a';
+        ctx.font = 'bold 26px Cairo, Arial';
+        ctx.fillText(`مجموع النقاط: ${appState.xp} XP  •  التقدير: ممتاز`, 500, 480);
+
+        ctx.fillStyle = '#5a1122';
+        ctx.font = 'bold 20px Cairo, Arial';
+        ctx.fillText('جامعة عين شمس • كلية التربية • قسم التاريخ (إعداد جروب 57)', 500, 600);
+
+        const a = document.createElement('a');
+        a.download = `شهادة_المؤرخ_الهللينستي_${studentName}.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('تم تحميل شهادة التقدير بنجاح!');
+    }
+
+    /* =========================================================================
+       8. استوديو توليد وتحميل وطباعة أكواد الـ QR + الرابط المباشر + الدمج في PDF
+       ========================================================================= */
+    const qrDefinitions = [
+        { key: 'home', param: '', tag: 'مدخل الوحدة (ص 2)', title: 'المنصة الكاملة لجميع ساحات الوحدة', gameName: 'المنصة الرئيسية (كل الألعاب)', color: '#5a1122', defaultPage: 2 },
+        { key: 'lesson1', param: '1', tag: 'الدرس الأول (ص 7)', title: 'تفكك إمبراطورية الإسكندر وصراعات الديادوخوي', gameName: 'طاولة الحرب ومعركة فيلة إبسوس', color: '#681326', defaultPage: 7 },
+        { key: 'lesson2', param: '2', tag: 'الدرس الثاني (ص 11)', title: 'الدولة السلوقية في بلاد الشام والعراق', gameName: 'قافلة التترابوليس وحصن أفاميا', color: '#13495a', defaultPage: 11 },
+        { key: 'lesson3', param: '3', tag: 'الدرس الثالث (ص 15)', title: 'مملكتا مقدونيا وبرجامون أمام روما', gameName: 'ميدان النسر الروماني وأكروبول برجامون', color: '#92400e', defaultPage: 15 },
+        { key: 'final', param: 'final', tag: 'التقويم الشامل (ص 18)', title: 'الخريطة الصماء والربط بمصر البطلمية', gameName: 'رادار الخريطة الصماء وكأس المؤرخ', color: '#3c0a16', defaultPage: 18 }
+    ];
+
+    function getCleanBaseUrl() {
+        const input = document.getElementById('qr-base-url');
+        let val = input ? input.value.trim() : '';
+        if (!val) {
+            if (appState.customBaseUrl) val = appState.customBaseUrl;
+            else if (window.location.protocol.startsWith('http')) val = window.location.origin + window.location.pathname;
+            else val = 'https://hellenistic-unit-group57.netlify.app/index.html';
+            if (input) input.value = val;
+        } else {
+            appState.customBaseUrl = val;
+            saveProgress();
+        }
+        return val.split('?')[0].split('#')[0];
+    }
+
+    function resetBaseUrl() {
+        const input = document.getElementById('qr-base-url');
+        const autoUrl = window.location.protocol.startsWith('http')
+            ? window.location.origin + window.location.pathname
+            : 'https://hellenistic-unit-group57.netlify.app/index.html';
+        input.value = autoUrl;
+        appState.customBaseUrl = autoUrl;
+        saveProgress();
+        renderAllQRCodes();
+        showToast('تم تحديث الرابط وإعادة توليد الأكواد');
+    }
+
+    function buildLessonURL(param) {
+        const base = getCleanBaseUrl();
+        return param ? `${base}?lesson=${param}` : base;
+    }
+
+    function drawQRIntoElement(el, url, size = 164, colorDark = '#3c0a16') {
+        el.innerHTML = '';
+        if (typeof QRCode === 'undefined') {
+            el.innerHTML = '<p class="text-xs text-rose-500 p-3">تأكد من الاتصال بالإنترنت لتحميل مكتبة QR.</p>';
+            return;
+        }
+        try {
+            new QRCode(el, { text: url, width: size, height: size, colorDark, colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+        } catch (e) {
+            el.innerHTML = '<p class="text-xs text-rose-500">الرابط طويل جداً.</p>';
+        }
+    }
+
+    function renderAllQRCodes() {
+        const grid = document.getElementById('qr-cards-grid');
+        if (!grid) return;
+
+        grid.innerHTML = qrDefinitions.map(def => {
+            const fullUrl = buildLessonURL(def.param);
+            return `
+                <div class="qr-print-card marble-panel rounded-3xl p-5 flex flex-col items-center text-center">
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full text-white mb-2" style="background:${def.color}">
+                        ${def.tag}
+                    </span>
+                    <h3 class="font-serif text-lg font-bold text-gold-300">${def.gameName}</h3>
+                    <p class="text-xs text-stone-300 mb-3">${def.title}</p>
+
+                    <!-- كود QR قابل للمسح والضغط -->
+                    <a href="${fullUrl}" target="_blank" rel="noopener noreferrer" title="افتح اللعبة مباشرة"
+                        class="block hover:scale-[1.03] transition">
+                        <div id="qr-box-${def.key}" class="bg-white p-3.5 rounded-2xl border-2 border-gold-400 shadow-lg mb-3"></div>
+                    </a>
+
+                    <div class="text-[11px] font-bold text-gold-200 mb-1.5">
+                        <i class="fa-solid fa-mobile-screen-button ml-1"></i> امسح كود الـ QR أو اضغط على الرابط بالأسفل:
+                    </div>
+
+                    <!-- الرابط المباشر أسفل كود الـ QR (شغال بالضغط وواضح في الطباعة) -->
+                    <a href="${fullUrl}" target="_blank" rel="noopener noreferrer" dir="ltr"
+                        class="w-full text-[11px] font-mono font-bold text-sky-300 hover:text-gold-300 underline bg-obsidian-950/90 hover:bg-obsidian-800 rounded-xl px-3 py-2 break-all mb-4 border border-sky-500/40 flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] shrink-0"></i>
+                        <span>${fullUrl}</span>
+                    </a>
+
+                    <div class="no-print flex flex-wrap justify-center gap-2 w-full mt-auto">
+                        <button onclick="downloadQRCardPNG('${def.key}')" class="btn-gold-3d font-black text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> تحميل PNG بالرابط
+                        </button>
+                        <button onclick="navigateTo('${def.key}', ${def.key !== 'home'})" class="btn-crimson-3d font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-play"></i> تجربة اللعبة
+                        </button>
+                        <button onclick="copyTextSafe('${fullUrl}')" class="bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-200 font-bold text-xs px-3 py-2 rounded-xl transition" title="نسخ الرابط">
+                            <i class="fa-solid fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        qrDefinitions.forEach(def => {
+            const el = document.getElementById(`qr-box-${def.key}`);
+            if (el) drawQRIntoElement(el, buildLessonURL(def.param), 164, def.color);
+        });
+
+        renderPdfPagesConfig();
+    }
+
+    function openQuickQR(lessonKey) {
+        const def = qrDefinitions.find(d => d.key === lessonKey);
+        if (!def) return;
+        playSFX('click');
+        const fullUrl = buildLessonURL(def.param);
+        document.getElementById('modal-qr-tag').textContent = def.tag;
+        document.getElementById('modal-qr-title').textContent = def.gameName;
+
+        const urlEl = document.getElementById('modal-qr-url');
+        urlEl.textContent = fullUrl;
+        urlEl.href = fullUrl;
+
+        const box = document.getElementById('modal-qr-box');
+        drawQRIntoElement(box, fullUrl, 190, def.color);
+        document.getElementById('modal-qr-download').onclick = () => downloadQRCardPNG(def.key, box);
+        document.getElementById('modal-qr-copy').onclick = () => copyTextSafe(fullUrl);
+
+        const modal = document.getElementById('qr-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeQRModal() {
+        const modal = document.getElementById('qr-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // عرض حقول تخصيص أرقام الصفحات لأداة الدمج التلقائي في الـ PDF
+    function renderPdfPagesConfig() {
+        const cfgBox = document.getElementById('pdf-pages-config');
+        if (!cfgBox || cfgBox.dataset.ready === '1') return;
+        cfgBox.dataset.ready = '1';
+        cfgBox.innerHTML = qrDefinitions.map(def => `
+            <div class="bg-obsidian-900 border border-gold-500/25 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <label class="flex items-center gap-1.5 text-[11px] font-bold text-stone-200 cursor-pointer">
+                    <input type="checkbox" id="pdf-chk-${def.key}" checked class="accent-amber-400 w-3.5 h-3.5 rounded">
+                    <span>${def.tag.split(' (')[0]}</span>
+                </label>
+                <div class="flex items-center gap-1">
+                    <span class="text-[10px] text-stone-400">ص</span>
+                    <input type="number" min="1" max="200" value="${def.defaultPage}" id="pdf-page-${def.key}"
+                        class="w-12 rounded-lg bg-obsidian-950 border border-gold-500/40 text-center text-xs font-black text-gold-300 py-1 focus:outline-none focus:border-gold-300">
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function onPdfFileSelected(input) {
+        const status = document.getElementById('pdf-merge-status');
+        if (input.files && input.files[0]) {
+            status.innerHTML = `<i class="fa-solid fa-file-circle-check text-emerald-400 ml-1"></i> تم اختيار الملف: <span class="text-gold-300">${input.files[0].name}</span> — جاهز للدمج بالـ QR والرابط!`;
+        }
+    }
+
+    // توليد صورة بطاقة QR عالية الدقة + شريط الرابط المباشر أسفل الكود (للتحميل والدمج في PDF)
+    function generateQRCardDataURL(lessonKey, customContainer = null) {
+        const def = qrDefinitions.find(d => d.key === lessonKey);
+        if (!def) return null;
+        const container = customContainer || document.getElementById(`qr-box-${lessonKey}`);
+        if (!container) return null;
+
+        const qrCanvas = container.querySelector('canvas');
+        const qrImg = container.querySelector('img');
+        const sourceEl = qrCanvas || (qrImg && qrImg.complete ? qrImg : null);
+        if (!sourceEl) return null;
+
+        const fullUrl = buildLessonURL(def.param);
+        const canvas = document.createElement('canvas');
+        canvas.width = 540;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+
+        // خلفية البطاقة الملكية
+        ctx.fillStyle = '#fdfbf7';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // الإطار الخارجي والذهبي
+        ctx.strokeStyle = def.color;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+
+        ctx.strokeStyle = '#c89634';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(26, 26, canvas.width - 52, canvas.height - 52);
+
+        // الترويسة العلوية
+        ctx.fillStyle = def.color;
+        ctx.fillRect(26, 26, canvas.width - 52, 72);
+
+        ctx.fillStyle = '#faecc2';
+        ctx.font = 'bold 23px Cairo, Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(def.tag, canvas.width / 2, 71);
+
+        // اسم اللعبة
+        ctx.fillStyle = '#3c0a16';
+        ctx.font = 'bold 23px Cairo, Arial';
+        ctx.fillText(def.gameName, canvas.width / 2, 140);
+
+        // مربع كود الـ QR
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(115, 162, 310, 310);
+        ctx.strokeStyle = '#c89634';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(115, 162, 310, 310);
+        ctx.drawImage(sourceEl, 130, 177, 280, 280);
+
+        // عبارة التوجيه (مسح أو ضغط)
+        ctx.fillStyle = def.color;
+        ctx.font = 'bold 20px Cairo, Arial';
+        ctx.fillText('امسح كود الـ QR أو اضغط على الرابط بالأسفل:', canvas.width / 2, 514);
+
+        // شريط الرابط المباشر أسفل كود الـ QR (بتصميم رابط أزرق مسطّر واضح)
+        const boxX = 44;
+        const boxY = 532;
+        const boxW = canvas.width - 88;
+        const boxH = 82;
+        ctx.fillStyle = '#eff6ff';
+        roundRect(ctx, boxX, boxY, boxW, boxH, 12);
+        ctx.fill();
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // تقسيم وضبط حجم خط الرابط ليكون مقروءاً بالكامل بدون قص
+        ctx.fillStyle = '#1d4ed8';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        let fontSize = 16;
+        ctx.font = `bold ${fontSize}px monospace`;
+        const maxUrlW = boxW - 24;
+        if (ctx.measureText(fullUrl).width <= maxUrlW) {
+            const textW = ctx.measureText(fullUrl).width;
+            ctx.fillText(fullUrl, canvas.width / 2, boxY + boxH / 2);
+            // خط التسطير تحت الرابط
+            ctx.strokeStyle = '#1d4ed8';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2 - textW / 2, boxY + boxH / 2 + 10);
+            ctx.lineTo(canvas.width / 2 + textW / 2, boxY + boxH / 2 + 10);
+            ctx.stroke();
+        } else {
+            // تقسيم الرابط على سطرين بنظافة لو كان طويلاً
+            fontSize = 14;
+            ctx.font = `bold ${fontSize}px monospace`;
+            const mid = Math.ceil(fullUrl.length / 2);
+            let splitAt = fullUrl.lastIndexOf('/', mid);
+            if (splitAt < 10) splitAt = mid;
+            const line1 = fullUrl.slice(0, splitAt);
+            const line2 = fullUrl.slice(splitAt);
+            while ((ctx.measureText(line1).width > maxUrlW || ctx.measureText(line2).width > maxUrlW) && fontSize > 10) {
+                fontSize--;
+                ctx.font = `bold ${fontSize}px monospace`;
+            }
+            ctx.fillText(line1, canvas.width / 2, boxY + boxH / 2 - 12);
+            ctx.fillText(line2, canvas.width / 2, boxY + boxH / 2 + 13);
+            const w1 = ctx.measureText(line1).width;
+            const w2 = ctx.measureText(line2).width;
+            ctx.strokeStyle = '#1d4ed8';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2 - w1 / 2, boxY + boxH / 2 - 3);
+            ctx.lineTo(canvas.width / 2 + w1 / 2, boxY + boxH / 2 - 3);
+            ctx.moveTo(canvas.width / 2 - w2 / 2, boxY + boxH / 2 + 22);
+            ctx.lineTo(canvas.width / 2 + w2 / 2, boxY + boxH / 2 + 22);
+            ctx.stroke();
+        }
+
+        // التذييل السفلي
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#6b5b53';
+        ctx.font = 'bold 15px Cairo, Arial';
+        ctx.fillText('وحدة الممالك الهللينستية • جامعة عين شمس (جروب 57)', canvas.width / 2, 666);
+
+        return canvas.toDataURL('image/png');
+    }
+
+    function downloadQRCardPNG(lessonKey, customContainer = null) {
+        const def = qrDefinitions.find(d => d.key === lessonKey);
+        if (!def) return;
+        const dataUrl = generateQRCardDataURL(lessonKey, customContainer);
+        if (!dataUrl) {
+            showToast('يرجى الانتظار لحظة حتى يكتمل رسم الكود ثم أعد المحاولة', 'info');
+            return;
+        }
+        const link = document.createElement('a');
+        link.download = `QR_${def.key}_hellenistic.png`;
+        link.href = dataUrl;
+        link.click();
+        showToast(`تم تحميل بطاقة QR بالرابط (${def.tag}) جاهزة للكتاب!`);
+    }
+
+    // إضافة رابط تشعبي (Hyperlink) قابل للنقر فوق كود الـ QR وفوق الرابط المكتوب أسفله داخل الـ PDF
+    function addPdfLinkAnnotation(pdfDoc, page, rect, url) {
+        try {
+            const { PDFName, PDFString, PDFArray } = PDFLib;
+            const linkAnnot = pdfDoc.context.register(
+                pdfDoc.context.obj({
+                    Type: 'Annot',
+                    Subtype: 'Link',
+                    Rect: rect,
+                    Border: [0, 0, 0],
+                    A: {
+                        Type: 'Action',
+                        S: 'URI',
+                        URI: PDFString.of(url)
+                    }
+                })
+            );
+            const existing = page.node.get(PDFName.of('Annots'));
+            if (existing) {
+                const arr = pdfDoc.context.lookup(existing);
+                if (arr instanceof PDFArray) {
+                    arr.push(linkAnnot);
+                    return;
+                }
+            }
+            page.node.set(PDFName.of('Annots'), pdfDoc.context.obj([linkAnnot]));
+        } catch (err) {
+            // لا نوقف توليد الـ PDF إذا تعذّر ربط التعليق التوضيحي على صفحة معينة
+        }
+    }
+
+    // الدمج التلقائي الكامل لجميع أكواد الـ QR + الروابط التفاعلية داخل صفحات ملف الـ PDF
+    async function embedQRsIntoPDF() {
+        const fileInput = document.getElementById('pdf-upload-input');
+        const statusEl = document.getElementById('pdf-merge-status');
+        const btn = document.getElementById('pdf-merge-btn');
+
+        if (typeof PDFLib === 'undefined') {
+            showToast('تأكد من الاتصال بالإنترنت لتحميل مكتبة تعديل الـ PDF.', 'error');
+            return;
+        }
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+            showToast('اختر ملف كتاب الوحدة (PDF) أولاً من الخانة رقم 1!', 'error');
+            return;
+        }
+
+        const baseUrl = getCleanBaseUrl();
+        if (!baseUrl.startsWith('http')) {
+            showToast('أدخل رابط استضافة المنصة (يبدأ بـ https://) أولاً حتى تعمل الأكواد والروابط!', 'error');
+            return;
+        }
+
+        try {
+            btn.disabled = true;
+            statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-gold-400 ml-1"></i> جاري دمج بطاقات الـ QR والروابط القابلة للضغط داخل الكتاب...`;
+
+            const file = fileInput.files[0];
+            const pdfBytes = await file.arrayBuffer();
+            const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+            const pages = pdfDoc.getPages();
+
+            const corner = document.getElementById('pdf-qr-corner').value;
+            const cardW = parseInt(document.getElementById('pdf-qr-size').value, 10) || 96;
+            const cardH = Math.round(cardW * (720 / 540));
+            const margin = 20;
+
+            let stampedCount = 0;
+
+            for (const def of qrDefinitions) {
+                const chk = document.getElementById(`pdf-chk-${def.key}`);
+                const pageInput = document.getElementById(`pdf-page-${def.key}`);
+                if (!chk || !chk.checked) continue;
+
+                const pageNum = parseInt(pageInput.value, 10);
+                if (isNaN(pageNum) || pageNum < 1 || pageNum > pages.length) continue;
+
+                const dataUrl = generateQRCardDataURL(def.key);
+                if (!dataUrl) continue;
+
+                const base64 = dataUrl.split(',')[1];
+                const raw = atob(base64);
+                const bytes = new Uint8Array(raw.length);
+                for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+
+                const pngImage = await pdfDoc.embedPng(bytes);
+                const page = pages[pageNum - 1];
+                const { width: pw, height: ph } = page.getSize();
+
+                let x = margin;
+                let y = margin + 10;
+                if (corner === 'bottom-right') { x = pw - cardW - margin; y = margin + 10; }
+                else if (corner === 'top-left') { x = margin; y = ph - cardH - margin; }
+                else if (corner === 'top-right') { x = pw - cardW - margin; y = ph - cardH - margin; }
+
+                // رسم بطاقة الـ QR وتحتها شريط الرابط الواضح
+                page.drawImage(pngImage, { x, y, width: cardW, height: cardH });
+
+                // جعل كامل البطاقة (كود الـ QR + الرابط أسفله) رابطاً تشعبياً حقيقياً يعمل بالضغط داخل الـ PDF
+                const targetUrl = buildLessonURL(def.param);
+                addPdfLinkAnnotation(pdfDoc, page, [x, y, x + cardW, y + cardH], targetUrl);
+                stampedCount++;
+            }
+
+            if (stampedCount === 0) {
+                statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 ml-1"></i> لم يتم تحديد أي صفحات صالحة داخل نطاق الملف (${pages.length} صفحة).`;
+                showToast('تحقق من أرقام الصفحات المختارة!', 'error');
+                return;
+            }
+
+            const modifiedBytes = await pdfDoc.save();
+            const blob = new Blob([modifiedBytes], { type: 'application/pdf' });
+            const downloadUrl = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = 'الممالك_الهللينستية_مربوط_بأكواد_QR_والروابط.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(downloadUrl), 5000);
+
+            playSFX('win');
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i> تم الدمج بنجاح في <strong>${stampedCount} صفحات</strong> — كود الـ QR والرابط أسفله يعملان معاً!`;
+            showToast(`تم دمج ${stampedCount} بطاقات (QR + رابط شغال) داخل الـ PDF بنجاح!`);
+        } catch (err) {
+            console.error(err);
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 ml-1"></i> تعذّر تعديل الملف؛ تأكد أن ملف الـ PDF غير محمي بكلمة مرور.`;
+            showToast('حدث خطأ أثناء معالجة ملف الـ PDF.', 'error');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    /* =========================================================================
+       9. أدوات مساعدة للرسم على الكانفس وإعادة التجاوب وتشغيل المنصة
+       ========================================================================= */
+    function roundRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+            const testLine = line ? line + ' ' + words[i] : words[i];
+            if (ctx.measureText(testLine).width > maxWidth && line) {
+                lines.push(line);
+                line = words[i];
+            } else {
+                line = testLine;
+            }
+        }
+        if (line) lines.push(line);
+
+        const startY = y - ((lines.length - 1) * lineHeight) / 2;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        lines.forEach((ln, idx) => ctx.fillText(ln, x, startY + idx * lineHeight));
+    }
+
+    // إعادة ضبط أبعاد ساحات الكانفس عند تدوير شاشة الهاتف أو تغيير حجم النافذة
+    let resizeDebounce = null;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeDebounce);
+        resizeDebounce = setTimeout(() => {
+            if (currentView === 'lesson1') renderL1();
+            else if (currentView === 'lesson2') renderL2();
+            else if (currentView === 'lesson3') renderL3();
+            else if (currentView === 'final') renderFinal();
+        }, 240);
+    });
+
+    // إغلاق نافذة الـ QR السريعة عند الضغط خارجها
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('qr-modal');
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeQRModal();
+            });
+        }
+        loadProgress();
+        checkQRRouteOnLoad();
+    });
+    </script>
+</body>
+</html>
